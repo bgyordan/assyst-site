@@ -1,4 +1,7 @@
 ---
+// Cloudflare Turnstile (anti-spam). The site key is public; the secret is the Worker secret TURNSTILE_SECRET.
+// Leave empty to turn the check off.
+const TURNSTILE_SITEKEY = '';
 ---
 <form class="cform" method="post" action="/api/contact" data-contact>
   <div class="row2">
@@ -11,13 +14,18 @@
   </div>
   <label>Съобщение*<textarea name="message" required rows="6" maxlength="5000"></textarea></label>
   <label class="hp" aria-hidden="true">Не попълвайте<input name="website" tabindex="-1" autocomplete="off" /></label>
+  <input type="hidden" name="t" value="" />
   <p class="cform-note">Моля, не описвайте подробно здравословното си състояние. Достатъчно е да ни кажете как да се свържем с вас. При спешност звънете на <a href="tel:112">112</a>.</p>
   <label class="consent"><input type="checkbox" name="consent" required /> <span>Съгласен/на съм данните ми да бъдат обработени за отговор на запитването ми, съгласно <a href="/privacy-policy/">Политиката за поверителност</a>.</span></label>
+  {TURNSTILE_SITEKEY && <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY} data-language="bg" data-appearance="interaction-only" data-size="flexible"></div>}
   <button class="btn" type="submit">Изпрати</button>
   <p class="cform-msg" role="status" aria-live="polite"></p>
 </form>
+{TURNSTILE_SITEKEY && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script>
   document.querySelectorAll<HTMLFormElement>('form[data-contact]').forEach((f) => {
+    const t = f.querySelector<HTMLInputElement>('input[name="t"]');
+    if (t) t.value = String(Date.now());
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const msg = f.querySelector('.cform-msg')!;
@@ -27,10 +35,14 @@
         const r = await fetch(f.action, { method: 'POST', body: new FormData(f) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(j.error || 'Грешка');
-        f.reset(); msg.textContent = 'Благодарим! Съобщението е изпратено. Ще се свържем с Вас скоро.'; msg.classList.add('ok');
+        f.reset(); if (t) t.value = String(Date.now()); msg.textContent = 'Благодарим! Съобщението е изпратено. Ще се свържем с Вас скоро.'; msg.classList.add('ok');
       } catch (err) {
-        msg.textContent = 'Съобщението не можа да бъде изпратено. Моля, пишете ни директно на имейл.'; msg.classList.add('err');
-      } finally { btn.disabled = false; }
+        const e2 = (err as Error).message;
+        msg.textContent = e2.startsWith('Моля') ? e2 : 'Съобщението не можа да бъде изпратено. Моля, опитайте отново или ни се обадете.'; msg.classList.add('err');
+      } finally {
+        btn.disabled = false;
+        (window as any).turnstile?.reset?.(f.querySelector('.cf-turnstile'));
+      }
     });
   });
 </script>

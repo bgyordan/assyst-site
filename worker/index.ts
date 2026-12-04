@@ -10,6 +10,7 @@ interface Env {
   MAIL?: SendEmail;
   CONTACT_TO?: string;   // verified destination address
   CONTACT_FROM?: string; // sender on the domain, e.g. forma@assyst.bg
+  TURNSTILE_SECRET?: string; // Cloudflare Turnstile secret (Worker secret); empty = check off
   REPO?: string;         // owner/name of the content repository
   USERS?: KVNamespace;   // admin panel: editors, sessions, saved GitHub key
   GITHUB_SAVE_TOKEN?: string; // long-lived fine-grained token (Contents: read/write on the repo) used for editors' saves
@@ -364,12 +365,40 @@ async function adminApi(request: Request, env: Env, pathname: string): Promise<R
   return new Response(res.body, { status: res.status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 }
 
+function looksLikeSpam(text: string): boolean {
+  const links = (text.match(/https?:\/\/|www\./gi) || []).length;
+  if (links > 2) return true;
+  if (/\[url[=\]]|<a\s+href/i.test(text)) return true;
+  // Links in a message with no Cyrillic at all are almost always spam on this Bulgarian site.
+  if (links > 0 && !/[\u0400-\u04FF]/.test(text)) return true;
+  return false;
+}
+
+async function turnstileOk(secret: string, token: unknown, request: Request): Promise<boolean> {
+  if (typeof token !== 'string' || !token) return false;
+  const body = new FormData();
+  body.append('secret', secret);
+  body.append('response', token);
+  const ip = request.headers.get('CF-Connecting-IP');
+  if (ip) body.append('remoteip', ip);
+  try {
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
+    const j = (await r.json()) as { success?: boolean };
+    return j.success === true;
+  } catch {
+    return true; // Turnstile itself is down: don't block real people; the other checks still apply.
+  }
+}
+
 async function contact(request: Request, env: Env): Promise<Response> {
   const origin = request.headers.get('Origin');
   if (origin && new URL(origin).host !== new URL(request.url).host) return json({ error: 'Bad origin' }, 403);
   const f = await request.formData().catch(() => null);
   if (!f) return json({ error: 'Bad request' }, 400);
+  // Bots get a fake "ok" so they don't learn what stopped them.
   if (clean(f.get('website'), 100)) return json({ ok: true }); // honeypot
+  const t = Number(f.get('t'));
+  if (!t || Date.now() - t < 3000) return json({ ok: true }); // posted without the page's script, or faster than a human
   const name = clean(f.get('name'), 120).replace(/\n/g, ' ');
   const email = clean(f.get('email'), 200).replace(/\s/g, '');
   const phone = clean(f.get('phone'), 40).replace(/\n/g, ' ');
@@ -377,6 +406,10 @@ async function contact(request: Request, env: Env): Promise<Response> {
   const message = clean(f.get('message'), 5000);
   if (!name || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'Моля, попълнете задължителните полета.' }, 400);
   if (!env.MAIL || !env.CONTACT_TO || !env.CONTACT_FROM) return json({ error: 'Формата още не е настроена.' }, 503);
+  if (looksLikeSpam(`${name} ${subject} ${message}`)) return json({ ok: true });
+  if (env.TURNSTILE_SECRET && !(await turnstileOk(env.TURNSTILE_SECRET, f.get('cf-turnstile-response'), request))) {
+    return json({ error: 'Моля, потвърдете, че не сте робот, и опитайте отново.' }, 403);
+  }
 
   const msg = createMimeMessage();
   msg.setSender({ name: 'Сайт assyst.bg', addr: env.CONTACT_FROM });
