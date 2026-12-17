@@ -64,6 +64,7 @@ const flatMenu = settings.menu.flatMap((m) => [m, ...(m.children || [])]);
         <img src={settings.logo} alt={settings.site_name} width="104" height="52" />
         <span class="brand-tag">{settings.tagline}</span>
       </a>
+      <a class="lang-mobile" href={encodeURI(other)} hreflang={lang === 'en' ? 'bg' : 'en'} lang={lang === 'en' ? 'bg' : 'en'} aria-label={T.switchLabel}>{lang === 'en' ? 'БГ' : 'EN'}</a>
       <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label={T.openMenu} data-open={T.openMenu} data-close={T.closeMenu} aria-controls="main-nav" />
       <label for="nav-toggle" class="burger" aria-hidden="true"><span></span><em>{T.menu}</em></label>
       <nav class="nav" id="main-nav" aria-label={T.mainMenu}>
