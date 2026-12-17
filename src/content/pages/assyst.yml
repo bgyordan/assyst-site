@@ -38,11 +38,9 @@ sections:
       - title: S
         text: Syndrome
       - title: 'Y'
-        text: You
       - title: S
         text: Stabilization
       - title: T
-        text: Technique
     en:
       label: What ASSYST stands for
   - type: cards
