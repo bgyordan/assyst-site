@@ -14,7 +14,7 @@ hero:
 sections:
   - type: stats
     stats:
-      - value: 90+
+      - value: 110+
         label: Научни публикации
         en:
           label: Scientific publications
@@ -22,7 +22,7 @@ sections:
         label: Третирани участници
         en:
           label: Participants treated
-      - value: 20+
+      - value: 62+
         label: Държави по света
         en:
           label: Countries worldwide
