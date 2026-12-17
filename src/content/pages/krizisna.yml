@@ -17,7 +17,7 @@ hero:
 sections:
   - type: stats
     stats:
-      - value: 100+
+      - value: 110+
         label: Научни публикации за ASSYST
         en:
           label: Scientific publications on ASSYST
@@ -26,7 +26,7 @@ sections:
         en:
           value: Thousands
           label: Participants treated worldwide
-      - value: 60+
+      - value: 62+
         label: Държави прилагащи протокола
         en:
           label: Countries applying the protocol
