@@ -18,7 +18,7 @@ sections:
         label: Научни публикации
         en:
           label: Scientific publications
-      - value: 1000+
+      - value: Хиляди
         label: Третирани участници
         en:
           label: Participants treated
@@ -75,12 +75,12 @@ sections:
   - type: text
     label: Научни доказателства
     heading: Доказана ефективност при хиляди хора
-    body: |
+    body: |-
       Въпреки че процедурите ASSYST са разработени за ранна интервенция, научните изследвания предоставят доказателства за тяхната ефективност, ефикасност и безопасност при намаляване на симптомите на:
 
-      - Посттравматично стресово разстройство (ПТСР)
-      - Тревожност
-      - Депресия
+      -   Посттравматично стресово разстройство (ПТСР)
+      -   Тревожност
+      -   Депресия
 
       Процедурите принадлежат към родословното дърво на EMDR протоколите — сред най-добре изследваните подходи в областта на травматерапията.
     aside_big: 90+
@@ -88,12 +88,12 @@ sections:
     en:
       label: Scientific evidence
       heading: Proven effective with thousands of people
-      body: |
+      body: |-
         Although the ASSYST procedures were designed for early intervention, research provides evidence of their effectiveness, efficacy and safety in reducing symptoms of:
 
-        - Post-traumatic stress disorder (PTSD)
-        - Anxiety
-        - Depression
+        -   Post-traumatic stress disorder (PTSD)
+        -   Anxiety
+        -   Depression
 
         The procedures belong to the family tree of EMDR protocols, among the best-researched approaches in trauma therapy.
       aside_title: peer-reviewed scientific publications showing the **effectiveness, efficacy and safety** of the protocol
