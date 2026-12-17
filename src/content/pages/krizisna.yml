@@ -6,39 +6,118 @@ hero:
   title: Подкрепа *когато е най-нужна*
   text: ASSYST BULGARIA предоставя ранна психологическа стабилизация и кризисна интервенция след бедствия, инциденти и извънредни ситуации — навременно и научнообосновано.
   buttons:
-    - { text: Свържете се с нас, link: /kontakti/ }
+    - text: Свържете се с нас
+      link: /kontakti/
+      en:
+        text: Contact us
+  en:
+    label: Emergency psychological help
+    title: Support *when it is needed most*
+    text: ASSYST BULGARIA provides early psychological stabilisation and crisis intervention after disasters, incidents and emergencies — timely and evidence-based.
 sections:
   - type: stats
     stats:
-      - { value: 100+, label: Научни публикации за ASSYST }
-      - { value: Хиляди, label: Третирани участници по света }
-      - { value: 60+, label: Държави прилагащи протокола }
+      - value: 100+
+        label: Научни публикации за ASSYST
+        en:
+          label: Scientific publications on ASSYST
+      - value: Хиляди
+        label: Третирани участници по света
+        en:
+          value: Thousands
+          label: Participants treated worldwide
+      - value: 60+
+        label: Държави прилагащи протокола
+        en:
+          label: Countries applying the protocol
   - type: cards
     label: Какво предлагаме
     style: numbered
     columns: 3
     items:
-      - { title: Ранна стабилизация, text: Психологическа стабилизация и кризисна интервенция непосредствено след травматични събития. }
-      - { title: Индивидуална подкрепа, text: Индивидуална психологическа подкрепа за пострадали, семейства и близки. }
-      - { title: Групова интервенция, text: Структурирани групови форми на подкрепа за засегнати общности след бедствия. }
-      - { title: Дебрифинг, text: Подкрепа за екипи, първи реагиращи и доброволци след критични инциденти. }
-      - { title: Обучения, text: Специализирани обучения за специалисти в областта на кризисната интервенция. }
-      - { title: Супервизия, text: Професионална супервизия и подкрепа за специалисти, работещи в тежки условия. }
+      - title: Ранна стабилизация
+        text: Психологическа стабилизация и кризисна интервенция непосредствено след травматични събития.
+        en:
+          title: Early stabilisation
+          text: Psychological stabilisation and crisis intervention immediately after traumatic events.
+      - title: Индивидуална подкрепа
+        text: Индивидуална психологическа подкрепа за пострадали, семейства и близки.
+        en:
+          title: Individual support
+          text: Individual psychological support for survivors, families and loved ones.
+      - title: Групова интервенция
+        text: Структурирани групови форми на подкрепа за засегнати общности след бедствия.
+        en:
+          title: Group intervention
+          text: Structured group support for affected communities after disasters.
+      - title: Дебрифинг
+        text: Подкрепа за екипи, първи реагиращи и доброволци след критични инциденти.
+        en:
+          title: Debriefing
+          text: Support for teams, first responders and volunteers after critical incidents.
+      - title: Обучения
+        text: Специализирани обучения за специалисти в областта на кризисната интервенция.
+        en:
+          title: Training
+          text: Specialised training for professionals in crisis intervention.
+      - title: Супервизия
+        text: Професионална супервизия и подкрепа за специалисти, работещи в тежки условия.
+        en:
+          title: Supervision
+          text: Professional supervision and support for professionals working in difficult conditions.
+    en:
+      label: What we offer
   - type: cards
     label: За кого е
     style: numbered
     columns: 3
     note: Подходите се адаптират според конкретната ситуация, степента на риск и нуждите на засегнатите групи.
     items:
-      - { title: Пострадали лица, text: Хора преживели травматично събитие, бедствие или криза. }
-      - { title: Семейства и близки, text: Роднини и близки на пострадали, нуждаещи се от подкрепа. }
-      - { title: Първи реагиращи, text: Спасители, медицински екипи и служители на реда след критични инциденти. }
-      - { title: Доброволци, text: Хора работили в кризисни ситуации и нуждаещи се от дебрифинг. }
-      - { title: Организации в криза, text: Институции и организации преминаващи през критични ситуации. }
-      - { title: Специалисти, text: Психолози и терапевти търсещи супервизия и обучение по ASSYST. }
+      - title: Пострадали лица
+        text: Хора преживели травматично събитие, бедствие или криза.
+        en:
+          title: People affected
+          text: People who have lived through a traumatic event, disaster or crisis.
+      - title: Семейства и близки
+        text: Роднини и близки на пострадали, нуждаещи се от подкрепа.
+        en:
+          title: Families and loved ones
+          text: Relatives and loved ones of those affected who need support.
+      - title: Първи реагиращи
+        text: Спасители, медицински екипи и служители на реда след критични инциденти.
+        en:
+          title: First responders
+          text: Rescuers, medical teams and police officers after critical incidents.
+      - title: Доброволци
+        text: Хора работили в кризисни ситуации и нуждаещи се от дебрифинг.
+        en:
+          title: Volunteers
+          text: People who have worked in crisis situations and need debriefing.
+      - title: Организации в криза
+        text: Институции и организации преминаващи през критични ситуации.
+        en:
+          title: Organisations in crisis
+          text: Institutions and organisations going through critical situations.
+      - title: Специалисти
+        text: Психолози и терапевти търсещи супервизия и обучение по ASSYST.
+        en:
+          title: Professionals
+          text: Psychologists and therapists looking for ASSYST supervision and training.
+    en:
+      label: Who it is for
+      note: Our approach is adapted to the specific situation, the level of risk and the needs of the affected groups.
   - type: cta
     heading: Нуждаете се от *помощ?*
     text: Свържете се с нас и ще намерим подходящата форма на подкрепа за вашата конкретна ситуация.
     buttons:
-      - { text: Свържете се с нас, link: /kontakti/ }
+      - text: Свържете се с нас
+        link: /kontakti/
+        en:
+          text: Contact us
     contacts: true
+    en:
+      heading: Do you need *help?*
+      text: Get in touch and we will find the right form of support for your situation.
+en:
+  title: Crisis support
+  description: Emergency psychological help – early stabilisation and crisis intervention after disasters, incidents and emergencies.

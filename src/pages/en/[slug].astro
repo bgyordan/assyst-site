@@ -1,0 +1,6 @@
+---
+import SlugView from '../../views/SlugView.astro';
+import { slugPaths } from '../../lib/routes';
+export const getStaticPaths = slugPaths;
+---
+<SlugView {...Astro.props} lang="en" />

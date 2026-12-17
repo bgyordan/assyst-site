@@ -6,18 +6,43 @@ hero:
   watermark: ДАРИ
   title: Помогнете ни *да помагаме*
   text: ASSYST BULGARIA развива своята дейност чрез доброволчески труд, професионално сътрудничество и дарителска подкрепа. Всяко дарение помага на реални хора в криза да получат навременна психологическа помощ.
+  en:
+    label: Support our cause
+    watermark: GIVE
+    title: Help us *to help*
+    text: ASSYST BULGARIA carries out its work through volunteering, professional cooperation and donations. Every donation helps real people in crisis get timely psychological help.
 sections:
   - type: cards
     label: Вашето дарение подкрепя
     style: numbered
     columns: 2
     items:
-      - { title: Теренни мисии, text: Пътувания на екипа и настаняване на доброволци при кризисни интервенции в България и региона. }
-      - { title: Обучение и квалификация, text: Специализирани обучения и развитие на екипа по протокола ASSYST — в България и международно. }
-      - { title: Обучителни материали, text: Превод и разработване на ресурси за психологическа помощ на български език. }
-      - { title: Подкрепа на пострадали общности, text: Организационни разходи при кризисни интервенции и директна помощ за засегнати общности. }
+      - title: Теренни мисии
+        text: Пътувания на екипа и настаняване на доброволци при кризисни интервенции в България и региона.
+        en:
+          title: Field missions
+          text: Team travel and volunteer accommodation during crisis interventions in Bulgaria and the region.
+      - title: Обучение и квалификация
+        text: Специализирани обучения и развитие на екипа по протокола ASSYST — в България и международно.
+        en:
+          title: Training and qualification
+          text: Specialised training and team development in the ASSYST protocol — in Bulgaria and abroad.
+      - title: Обучителни материали
+        text: Превод и разработване на ресурси за психологическа помощ на български език.
+        en:
+          title: Training materials
+          text: Translating and developing psychological support resources in Bulgarian.
+      - title: Подкрепа на пострадали общности
+        text: Организационни разходи при кризисни интервенции и директна помощ за засегнати общности.
+        en:
+          title: Support for affected communities
+          text: Operating costs of crisis interventions and direct help for affected communities.
+    en:
+      label: Your donation supports
   - type: quote
     text: Помощта трябва да бъде достъпна за всеки, независимо от обстоятелствата.
+    en:
+      text: Help should be available to everyone, whatever the circumstances.
   - type: text
     heading: Директно банково дарение
     body: |
@@ -27,9 +52,26 @@ sections:
     aside_title: За въпроси относно дарения
     aside_contacts: true
     aside_note: Организацията е регистрирана в обществена полза — даренията могат да се ползват за данъчни облекчения.
+    en:
+      heading: Direct bank donation
+      body: |
+        Bank details for donations will be published soon. Please contact us directly for information about donating.
+
+        ⏳ **Coming soon**
+      aside_title: Questions about donations
+      aside_note: The organisation is registered for public benefit — donations may qualify for tax relief.
   - type: cta
     heading: Готови ли сте да помогнете?
     text: Свържете се с нас директно за информация относно дарения, партньорства или доброволческа дейност.
     buttons:
-      - { text: Свържете се с нас, link: /kontakti/ }
+      - text: Свържете се с нас
+        link: /kontakti/
+        en:
+          text: Contact us
     contacts: true
+    en:
+      heading: Ready to help?
+      text: Contact us directly for information about donations, partnerships or volunteering.
+en:
+  title: Donate
+  description: Support ASSYST BULGARIA – every donation helps people in crisis get timely psychological help.

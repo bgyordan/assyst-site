@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { settings, catName, ui, L, loc, type Lang } from '../lib/util';
+const { name, lang = 'bg' } = Astro.props as { name: string; lang?: Lang };
+const T = ui(lang);
+const title = catName(name, lang);
+const posts = (await getCollection('posts', (p) => !p.data.draft && p.data.categories.includes(name))).sort((a, b) => +b.data.date - +a.data.date).map((p) => ({ ...p, data: loc(p.data, lang) }));
+---
+<Base title={title} description={`${title} – ${T.blogOf} ${settings.site_name}`} lang={lang}>
+  <section class="hero"><div class="wrap"><div class="label"><a href={L('/blog/', lang)}>{T.blog}</a></div><h1>{title}</h1></div></section>
+  <section class="sec"><div class="wrap">
+    <div class="filters"><a href={L('/blog/', lang)} class="chip">{T.all}</a>{settings.categories.map((c) => <a class={c.name === name ? 'chip on' : 'chip'} href={L(`/category/${c.slug}/`, lang)}>{catName(c.name, lang)}</a>)}</div>
+    {posts.length ? <div class="posts">{posts.map((p) => <PostCard post={p} lang={lang} />)}</div> : <p>{T.noPosts}</p>}
+  </div></section>
+</Base>

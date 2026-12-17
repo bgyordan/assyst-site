@@ -9,13 +9,29 @@ hero:
     **ASSYST BULGARIA** е неправителствена организация в обществена полза, насочена към ранна психологическа подкрепа и психосоциална стабилизация при бедствия, кризи, масови инциденти и продължителен стрес.
 
     Организацията работи за развитието на устойчив капацитет за спешна психологическа помощ чрез обучение, теренна работа, супервизия и международно сътрудничество. Част от международната мрежа **ASSYST Humanitarian & Research Projects**, основана от д-р Игнасио Хареро (Мексико).
+  en:
+    label: Who we are
+    watermark: US
+    title: Caring for people — *at the hardest moment*
+    text: |
+      **ASSYST BULGARIA** is a non-governmental public-benefit organisation focused on early psychological support and psychosocial stabilisation in disasters, crises, mass casualty incidents and prolonged stress.
+
+      The organisation works to build lasting capacity for emergency psychological help through training, field work, supervision and international cooperation. It is part of the international **ASSYST Humanitarian & Research Projects** network founded by Dr Ignacio Jarero (Mexico).
 sections:
   - type: cards
     style: numbered
     columns: 2
     items:
-      - { title: Мисия, text: Да осигурява достъпна, научно обоснована и ранна психологическа помощ за хора, засегнати от травматични събития, бедствия и кризи, и да развива обучени професионални екипи за ефективен психосоциален отговор. }
-      - { title: Визия, text: Изграждане на устойчива национална мрежа от обучени специалисти, способни да предоставят навременна психологическа стабилизация при извънредни ситуации в България и региона. }
+      - title: Мисия
+        text: Да осигурява достъпна, научно обоснована и ранна психологическа помощ за хора, засегнати от травматични събития, бедствия и кризи, и да развива обучени професионални екипи за ефективен психосоциален отговор.
+        en:
+          title: Mission
+          text: To provide accessible, evidence-based and early psychological help to people affected by traumatic events, disasters and crises, and to develop trained professional teams for an effective psychosocial response.
+      - title: Визия
+        text: Изграждане на устойчива национална мрежа от обучени специалисти, способни да предоставят навременна психологическа стабилизация при извънредни ситуации в България и региона.
+        en:
+          title: Vision
+          text: A sustainable national network of trained professionals able to provide timely psychological stabilisation in emergencies in Bulgaria and the region.
   - type: list
     label: Нашите ценности
     items:
@@ -26,17 +42,43 @@ sections:
       - Достъпност на помощта
       - Доброволчество и обществена отговорност
       - Международно партньорство и обмен на знания
+    en:
+      label: Our values
+      items:
+        - Humanity and respect for human suffering
+        - An evidence-based approach to every intervention
+        - Safety and ethics
+        - Professional cooperation
+        - Accessible help
+        - Volunteering and social responsibility
+        - International partnership and knowledge sharing
   - type: quote
     text: Помощта трябва да бъде достъпна за всеки, независимо от обстоятелствата.
+    en:
+      text: Help should be available to everyone, whatever the circumstances.
   - type: team
     label: Управителен съвет
     profiles: false
+    en:
+      label: Board
   - type: text
     label: Учредители
     body: |
       Сдружението е учредено от специалисти в областта на психичното здраве и кризисната интервенция:
 
       Александра Петрова · Ани Владимирова · Милена Маринова · Росица Петрова · Сибел Джила · София Щерева-Кацарова · Шенай Ибрямова
+    en:
+      label: Founders
+      body: |
+        The association was founded by professionals in mental health and crisis intervention:
+
+        Aleksandra Petrova · Ani Vladimirova · Milena Marinova · Rositsa Petrova · Sibel Dzhila · Sofia Shtereva-Katsarova · Shenay Ibryamova
   - type: text
     label: Членове и професионална мрежа
     body: ASSYST BULGARIA работи чрез мрежа от обучени специалисти в областта на психичното здраве и кризисната интервенция. Членовете и сътрудниците участват доброволно в хуманитарни и обучителни инициативи в България и международни проекти.
+    en:
+      label: Members and professional network
+      body: ASSYST BULGARIA works through a network of trained professionals in mental health and crisis intervention. Members and associates volunteer in humanitarian and training initiatives in Bulgaria and in international projects.
+en:
+  title: About us
+  description: ASSYST BULGARIA is a non-governmental public-benefit organisation for early psychological support and psychosocial stabilisation.

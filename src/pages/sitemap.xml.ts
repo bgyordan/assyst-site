@@ -5,6 +5,7 @@ export async function GET({ site }: { site: URL }) {
   const posts = (await getCollection('posts', (p) => !p.data.draft)).map((p) => `/${p.id}/`);
   const events = (await getCollection('events')).map((e) => `/event/${e.id}/`);
   const cats = settings.categories.map((c) => `/category/${c.slug}/`);
-  const urls = [...pages, ...posts, ...events, '/events/', ...cats].map((u) => `<url><loc>${new URL(encodeURI(u), site).href}</loc></url>`).join('');
+  const bg = [...pages, ...posts, ...events, '/events/', ...cats];
+  const urls = [...bg, ...bg.map((u) => '/en' + u)].map((u) => `<url><loc>${new URL(encodeURI(u), site).href}</loc></url>`).join('');
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
 }

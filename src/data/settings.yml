@@ -5,23 +5,65 @@ phone: +359 896 878 305
 email: assystbulgaria@gmail.com
 facebook: https://www.facebook.com/profile.php?id=61573364764431
 legal_name: Сдружение „АССИСТ – БЪЛГАРИЯ“ (ASSYST BULGARIA)
-eik: "208672895"
+eik: '208672895'
 address: гр. София, ж.к. Манастирски ливади – Изток, ул. „Тодор Джебаров“ 43А, ап. 29
 footer_text: © {year} - Асист – България
 menu:
-  - { text: Начало, link: / }
-  - { text: ASSYST, link: /assyst/ }
+  - text: Начало
+    link: /
+    en:
+      text: Home
+  - text: ASSYST
+    link: /assyst/
   - text: За нас
     link: /about-us/
     children:
-      - { text: Екип, link: /екип/ }
-      - { text: Документи, link: /dokumenti/ }
-  - { text: Блог, link: /blog/ }
-  - { text: Кризисна помощ, link: /krizisna/ }
-  - { text: Контакти, link: /kontakti/ }
-donate_button: { text: Дари, link: /dari/ }
+      - text: Екип
+        link: /екип/
+        en:
+          text: Team
+      - text: Документи
+        link: /dokumenti/
+        en:
+          text: Documents
+    en:
+      text: About us
+  - text: Блог
+    link: /blog/
+    en:
+      text: Blog
+  - text: Кризисна помощ
+    link: /krizisna/
+    en:
+      text: Crisis support
+  - text: Контакти
+    link: /kontakti/
+    en:
+      text: Contact
+donate_button:
+  text: Дари
+  link: /dari/
+  en:
+    text: Donate
 categories:
-  - { name: Новини, slug: novini }
-  - { name: Публикации, slug: publikacii }
-  - { name: Статии, slug: statii }
-  - { name: Обучения и събития, slug: obucheniya-i-sabitiya }
+  - name: Новини
+    slug: novini
+    en:
+      name: News
+  - name: Публикации
+    slug: publikacii
+    en:
+      name: Publications
+  - name: Статии
+    slug: statii
+    en:
+      name: Articles
+  - name: Обучения и събития
+    slug: obucheniya-i-sabitiya
+    en:
+      name: Trainings and events
+en:
+  tagline: Psychological support and EMDR therapy
+  legal_name: Association "ASSIST – BULGARIA" (ASSYST BULGARIA)
+  address: 43A Todor Dzhebarov St., apt. 29, Manastirski Livadi – Iztok, Sofia, Bulgaria
+  footer_text: © {year} - ASSYST – Bulgaria

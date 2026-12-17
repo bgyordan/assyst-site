@@ -1,0 +1,6 @@
+---
+import CategoryView from '../../../views/CategoryView.astro';
+import { categoryPaths } from '../../../lib/routes';
+export const getStaticPaths = categoryPaths;
+---
+<CategoryView name={Astro.props.name} lang="en" />

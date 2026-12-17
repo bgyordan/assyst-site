@@ -1,6 +1,6 @@
 ---
-import { accent, md } from '../lib/util';
-const { hero } = Astro.props;
+import { accent, md, L, type Lang } from '../lib/util';
+const { hero, lang = 'bg' } = Astro.props as { hero: any; lang?: Lang };
 const isImage = hero.style === 'image' && hero.image;
 ---
 {isImage ? (
@@ -11,19 +11,19 @@ const isImage = hero.style === 'image' && hero.image;
       <div class="hero-left">
         {hero.label && <div class="label">{hero.label}</div>}
         <h1 set:html={accent(hero.title)} />
-        {hero.text && <div class="hero-text" set:html={md(hero.text)} />}
-        {hero.buttons && <div class="btns">{hero.buttons.map((b) => <a class={b.outline ? 'btn ghost' : 'btn'} href={b.link}>{b.text}</a>)}</div>}
+        {hero.text && <div class="hero-text" set:html={md(hero.text, lang)} />}
+        {hero.buttons && <div class="btns">{hero.buttons.map((b: any) => <a class={b.outline ? 'btn ghost' : 'btn'} href={L(b.link, lang)}>{b.text}</a>)}</div>}
       </div>
       {hero.links && (
         <div class="hero-links">
-          {hero.links.map((l) => (
-            <a href={l.link} class="glass"><strong>{l.title}</strong><span>{l.text}</span><i aria-hidden="true">→</i></a>
+          {hero.links.map((l: any) => (
+            <a href={L(l.link, lang)} class="glass"><strong>{l.title}</strong><span>{l.text}</span><i aria-hidden="true">→</i></a>
           ))}
         </div>
       )}
     </div>
     {hero.stats && (
-      <dl class="hero-stats"><div class="wrap">{hero.stats.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</div></dl>
+      <dl class="hero-stats"><div class="wrap">{hero.stats.map((s: any) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</div></dl>
     )}
   </section>
 ) : (
@@ -37,8 +37,8 @@ const isImage = hero.style === 'image' && hero.image;
       </div>
       {(hero.text || hero.buttons) && (
         <div class="hero-body">
-          {hero.text && <div class="lead" set:html={md(hero.text)} />}
-          {hero.buttons && <div class="btns">{hero.buttons.map((b) => <a class={b.outline ? 'btn ghost-dark' : 'btn'} href={b.link}>{b.text}</a>)}</div>}
+          {hero.text && <div class="lead" set:html={md(hero.text, lang)} />}
+          {hero.buttons && <div class="btns">{hero.buttons.map((b: any) => <a class={b.outline ? 'btn ghost-dark' : 'btn'} href={L(b.link, lang)}>{b.text}</a>)}</div>}
         </div>
       )}
     </div>

@@ -2,23 +2,38 @@
 // Cloudflare Turnstile (anti-spam). The site key is public; the secret is the Worker secret TURNSTILE_SECRET.
 // Leave empty to turn the check off.
 const TURNSTILE_SITEKEY = '0x4AAAAAAGffIDO5_f2LJ6vm';
+import { L, type Lang } from '../lib/util';
+const { lang = 'bg' } = Astro.props as { lang?: Lang };
+const T = lang === 'en' ? {
+  name: 'Name', email: 'E-mail', phone: 'Phone', subject: 'Subject', message: 'Message', hp: 'Do not fill in',
+  note: 'Please do not describe your health in detail. It is enough to tell us how to reach you. In an emergency call', 
+  consent: 'I agree that my data will be processed to answer my enquiry, in line with the', policy: 'Privacy Policy',
+  send: 'Send', sending: 'Sending…', ok: 'Thank you! Your message has been sent. We will get back to you soon.',
+  err: 'The message could not be sent. Please try again or give us a call.', please: 'Please check the form and try again.',
+} : {
+  name: 'Име', email: 'Имейл', phone: 'Телефон', subject: 'Тема', message: 'Съобщение', hp: 'Не попълвайте',
+  note: 'Моля, не описвайте подробно здравословното си състояние. Достатъчно е да ни кажете как да се свържем с вас. При спешност звънете на',
+  consent: 'Съгласен/на съм данните ми да бъдат обработени за отговор на запитването ми, съгласно', policy: 'Политиката за поверителност',
+  send: 'Изпрати', sending: 'Изпращане…', ok: 'Благодарим! Съобщението е изпратено. Ще се свържем с Вас скоро.',
+  err: 'Съобщението не можа да бъде изпратено. Моля, опитайте отново или ни се обадете.', please: '',
+};
 ---
-<form class="cform" method="post" action="/api/contact" data-contact>
+<form class="cform" method="post" action="/api/contact" data-contact data-sending={T.sending} data-ok={T.ok} data-err={T.err} data-please={T.please}>
   <div class="row2">
-    <label>Име*<input name="name" required maxlength="120" autocomplete="name" /></label>
-    <label>Имейл*<input name="email" type="email" required maxlength="200" autocomplete="email" /></label>
+    <label>{T.name}*<input name="name" required maxlength="120" autocomplete="name" /></label>
+    <label>{T.email}*<input name="email" type="email" required maxlength="200" autocomplete="email" /></label>
   </div>
   <div class="row2">
-    <label>Телефон<input name="phone" maxlength="40" autocomplete="tel" /></label>
-    <label>Тема<input name="subject" maxlength="200" /></label>
+    <label>{T.phone}<input name="phone" maxlength="40" autocomplete="tel" /></label>
+    <label>{T.subject}<input name="subject" maxlength="200" /></label>
   </div>
-  <label>Съобщение*<textarea name="message" required rows="6" maxlength="5000"></textarea></label>
-  <label class="hp" aria-hidden="true">Не попълвайте<input name="website" tabindex="-1" autocomplete="off" /></label>
+  <label>{T.message}*<textarea name="message" required rows="6" maxlength="5000"></textarea></label>
+  <label class="hp" aria-hidden="true">{T.hp}<input name="website" tabindex="-1" autocomplete="off" /></label>
   <input type="hidden" name="t" value="" />
-  <p class="cform-note">Моля, не описвайте подробно здравословното си състояние. Достатъчно е да ни кажете как да се свържем с вас. При спешност звънете на <a href="tel:112">112</a>.</p>
-  <label class="consent"><input type="checkbox" name="consent" required /> <span>Съгласен/на съм данните ми да бъдат обработени за отговор на запитването ми, съгласно <a href="/privacy-policy/">Политиката за поверителност</a>.</span></label>
-  {TURNSTILE_SITEKEY && <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY} data-language="bg" data-appearance="interaction-only" data-size="flexible"></div>}
-  <button class="btn" type="submit">Изпрати</button>
+  <p class="cform-note">{T.note} <a href="tel:112">112</a>.</p>
+  <label class="consent"><input type="checkbox" name="consent" required /> <span>{T.consent} <a href={L('/privacy-policy/', lang)}>{T.policy}</a>.</span></label>
+  {TURNSTILE_SITEKEY && <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY} data-language={lang} data-appearance="interaction-only" data-size="flexible"></div>}
+  <button class="btn" type="submit">{T.send}</button>
   <p class="cform-msg" role="status" aria-live="polite"></p>
 </form>
 {TURNSTILE_SITEKEY && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
@@ -30,15 +45,15 @@ const TURNSTILE_SITEKEY = '0x4AAAAAAGffIDO5_f2LJ6vm';
       e.preventDefault();
       const msg = f.querySelector('.cform-msg')!;
       const btn = f.querySelector('button')!;
-      btn.disabled = true; msg.textContent = 'Изпращане…'; msg.className = 'cform-msg';
+      btn.disabled = true; msg.textContent = f.dataset.sending!; msg.className = 'cform-msg';
       try {
         const r = await fetch(f.action, { method: 'POST', body: new FormData(f) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(j.error || 'Грешка');
-        f.reset(); if (t) t.value = String(Date.now()); msg.textContent = 'Благодарим! Съобщението е изпратено. Ще се свържем с Вас скоро.'; msg.classList.add('ok');
+        f.reset(); if (t) t.value = String(Date.now()); msg.textContent = f.dataset.ok!; msg.classList.add('ok');
       } catch (err) {
         const e2 = (err as Error).message;
-        msg.textContent = e2.startsWith('Моля') ? e2 : 'Съобщението не можа да бъде изпратено. Моля, опитайте отново или ни се обадете.'; msg.classList.add('err');
+        msg.textContent = e2.startsWith('Моля') ? (f.dataset.please || e2) : f.dataset.err!; msg.classList.add('err');
       } finally {
         btn.disabled = false;
         (window as any).turnstile?.reset?.(f.querySelector('.cf-turnstile'));

@@ -4,6 +4,9 @@ description: Новини, статии, обучения и събития на
 hero:
   label: Новини и статии
   title: Блог
+  en:
+    label: News and articles
+    title: Blog
 sections:
   - type: posts
     count: 100
@@ -11,3 +14,9 @@ sections:
   - type: events
     label: Обучения и събития
     heading: Календар
+    en:
+      label: Trainings and events
+      heading: Calendar
+en:
+  title: Blog
+  description: News, articles, training and events of ASSYST BULGARIA.

@@ -5,6 +5,10 @@ hero:
   label: Правна информация
   title: Общи условия *за ползване*
   text: В сила от 27 ноември 2026 г. С използването на сайта приемате тези условия.
+  en:
+    label: Legal information
+    title: Terms *of use*
+    text: In force from 27 November 2026. By using the website you accept these terms. This is a translation; in case of discrepancy the Bulgarian version prevails.
 body: |
   ## 1. Информация за сдружението
 
@@ -55,3 +59,56 @@ body: |
   ## 10. Приложимо право и промени
 
   За неуредените въпроси се прилага българското законодателство. Можем да променяме тези условия. Актуалната версия е винаги на тази страница.
+en:
+  title: Terms of use
+  description: Terms of use of the assyst.bg website and information about the ASSYST BULGARIA association.
+  body: |
+    ## 1. About the association
+
+    Information under Art. 4 of the Bulgarian Electronic Commerce Act:
+
+    - **Name:** Association "ASSIST – BULGARIA" (ASSYST BULGARIA), a non-profit legal entity carrying out public-benefit activities
+    - **UIC:** 208672895, entered in the Commercial Register and Register of Non-Profit Legal Entities at the Registry Agency
+    - **Registered office and management address:** Sofia, Manastirski Livadi – Iztok, 43A Todor Dzhebarov St., apt. 29, Bulgaria
+    - **E-mail:** [assystbulgaria@gmail.com](mailto:assystbulgaria@gmail.com)
+    - **Phone:** [+359 896 878 305](tel:+359896878305)
+
+    ## 2. Purpose of the website
+
+    The assyst.bg website presents the association's work: early psychological support in disasters and crises, the ASSYST protocol, training, events and ways to donate.
+
+    ## 3. Important: the website is not medical advice
+
+    - The information on the website is **for general educational purposes**. It does not replace consultation, diagnosis or treatment by a qualified professional.
+    - Self-help materials are not suitable for coping alone with severe or prolonged symptoms. Please seek a professional.
+    - **The website and the contact form are not an emergency channel.** If a life or health is in immediate danger, call **112**. In Bulgaria, the National Helpline for Children **116 111** is available for children and parents.
+
+    ## 4. Intellectual property
+
+    The texts, photos, logo and materials on the website belong to the association or are used with their authors' permission. You may quote and share them for non-commercial purposes, citing the source. Any other use requires written consent.
+
+    The ASSYST protocols were developed by Dr Ignacio Jarero and ASSYST Humanitarian & Research Projects. EMDR is a method developed by Dr Francine Shapiro. Applying them requires specialised training.
+
+    ## 5. Training and events
+
+    The specific terms of each training or event (fee, deadlines, cancellation, certification) are announced in its listing or at registration.
+
+    ## 6. Donations
+
+    Donations are voluntary and are used for the association's purposes. As a public-benefit organisation, donations to ASSYST BULGARIA may qualify for tax relief under the Bulgarian Corporate Income Tax Act and Personal Income Tax Act. We issue a donation document on request.
+
+    ## 7. Links to other websites
+
+    We are not responsible for the content and policies of external websites linked from our website.
+
+    ## 8. Liability
+
+    We take care that the information is accurate and up to date, but we do not guarantee that it is complete at all times. We are not liable for damage resulting from using the information without consulting a professional.
+
+    ## 9. Personal data
+
+    How we process personal data is described in the [Privacy policy](/privacy-policy/) and the [Cookie policy](/cookie-policy/).
+
+    ## 10. Applicable law and changes
+
+    Bulgarian law applies to all matters not covered here. We may change these terms. The current version is always on this page.
