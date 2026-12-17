@@ -73,6 +73,7 @@ p { margin: 0 0 1em; }
 .nav .lang-switch:hover { border-color: var(--teal); }
 .lang-switch .ls-long { display: none; }
 .nav-toggle, .burger { display: none; }
+.lang-mobile { display: none; }
 .nav-extra { display: none; }
 
 /* labels & buttons */
@@ -339,6 +340,10 @@ a.doc:hover { background: var(--paper); color: inherit; }
   :root { --sec: 72px; }
   /* мобилно меню */
   .nav-toggle { display: block; position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .lang-mobile { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; min-width: 44px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--navy); text-decoration: none; background: #fff; -webkit-tap-highlight-color: transparent; }
+  .lang-mobile:hover, .lang-mobile:focus-visible { border-color: var(--teal); color: var(--teal); }
+  .header-in > .lang-mobile + .nav-toggle + .burger { margin-left: 4px; }
+  .nav .lang-switch { display: none !important; }
   .burger { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 6px 0 14px; margin-right: -6px; cursor: pointer; border-radius: 999px; color: var(--navy); -webkit-tap-highlight-color: transparent; user-select: none; }
   .burger em { font-style: normal; font-size: 13px; font-weight: 600; letter-spacing: .02em; order: -1; }
   .burger span { position: relative; display: block; width: 32px; height: 32px; border-radius: 50%; background: var(--teal-soft); }
