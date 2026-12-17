@@ -66,7 +66,7 @@ sections:
     heading: Помощта трябва да е достъпна за всеки
     text: Да осигуряваме достъпна, научно обоснована и ранна психологическа помощ за хора, засегнати от травматични събития, бедствия и кризи, и да развиваме обучени професионални екипи за ефективен психосоциален отговор.
     stats:
-      - value: 90+
+      - value: 110+
         label: Научни публикации за ASSYST
         en:
           label: Scientific publications on ASSYST
@@ -75,7 +75,7 @@ sections:
         en:
           value: Thousands
           label: Participants treated worldwide
-      - value: 60+
+      - value: 62+
         label: Държави прилагащи протокола
         en:
           label: Countries applying the protocol
@@ -90,7 +90,7 @@ sections:
   - type: text
     label: Протоколът ASSYST
     heading: Какво е ASSYST?
-    body: |
+    body: |-
       ASSYST (Acute Stress Syndrome Stabilization) е кратка, структурирана, травма-информирана интервенция, разработена от д-р Игнасио Хареро. Базиран е на модела Adaptive Information Processing (AIP) — теоретичната основа на EMDR терапията.
 
       Прилага се индивидуално и групово, запълва пространството между Психологическата първа помощ и дългосрочната психотерапия. Използва се в множество държави при природни бедствия, войни, масови инциденти и хуманитарни кризи.
@@ -107,7 +107,7 @@ sections:
     en:
       label: The ASSYST protocol
       heading: What is ASSYST?
-      body: |
+      body: |-
         ASSYST (Acute Stress Syndrome Stabilization) is a brief, structured, trauma-informed intervention developed by Dr Ignacio Jarero. It is based on the Adaptive Information Processing (AIP) model, the theoretical foundation of EMDR therapy.
 
         It is used with individuals and groups and fills the gap between Psychological First Aid and long-term psychotherapy. It has been applied in many countries after natural disasters, wars, mass casualty incidents and humanitarian crises.
