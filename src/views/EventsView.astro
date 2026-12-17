@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Sections from '../components/Sections.astro';
+import { ui, type Lang } from '../lib/util';
+const { lang = 'bg' } = Astro.props as { lang?: Lang };
+const T = ui(lang);
+---
+<Base title={T.eventsTitle} description={T.eventsDesc} lang={lang}>
+  <section class="hero"><div class="wrap"><div class="label">{T.eventsLabel}</div><h1 set:html={T.eventsH1} /></div></section>
+  <Sections sections={[{ type: 'events' }]} lang={lang} />
+</Base>

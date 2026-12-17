@@ -14,17 +14,22 @@ import '@fontsource/source-serif-4/cyrillic-400.css';
 import '@fontsource/source-serif-4/latin-400-italic.css';
 import '@fontsource/source-serif-4/cyrillic-400-italic.css';
 import '../styles/site.css';
-import { settings, tel } from '../lib/util';
-interface Props { title: string; description?: string; image?: string; }
-const { title, description, image } = Astro.props;
+import { settingsFor, tel, ui, L, otherLangPath, type Lang } from '../lib/util';
+interface Props { title: string; description?: string; image?: string; lang?: Lang; home?: boolean; noAlt?: boolean }
+const { title, description, image, lang = 'bg', home = false, noAlt = false } = Astro.props;
+const settings = settingsFor(lang);
+const T = ui(lang);
 const path = decodeURI(Astro.url.pathname);
-const fullTitle = title === 'Начало' ? `${settings.site_name} – ${settings.tagline}` : `${title} – ${settings.site_name}`;
-const isActive = (link: string) => (link === '/' ? path === '/' : path.startsWith(link));
+const bgPath = lang === 'en' ? otherLangPath(path, 'en') : path;
+const enPath = lang === 'en' ? path : otherLangPath(path, 'bg');
+const other = lang === 'en' ? bgPath : enPath;
+const fullTitle = home ? `${settings.site_name} – ${settings.tagline}` : `${title} – ${settings.site_name}`;
+const isActive = (link: string) => (link === '/' ? bgPath === '/' : bgPath.startsWith(link));
 const year = new Date().getFullYear();
 const flatMenu = settings.menu.flatMap((m) => [m, ...(m.children || [])]);
 ---
 <!doctype html>
-<html lang="bg">
+<html lang={lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,7 +37,12 @@ const flatMenu = settings.menu.flatMap((m) => [m, ...(m.children || [])]);
   {description && <meta name="description" content={description} />}
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="bg_BG" />
+  <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'bg_BG'} />
+  {!noAlt && <>
+    <link rel="alternate" hreflang="bg" href={new URL(encodeURI(bgPath), Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(encodeURI(enPath), Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(encodeURI(bgPath), Astro.site)} />
+  </>}
   <meta property="og:site_name" content={settings.site_name} />
   <meta property="og:title" content={fullTitle} />
   {description && <meta property="og:description" content={description} />}
@@ -41,37 +51,38 @@ const flatMenu = settings.menu.flatMap((m) => [m, ...(m.children || [])]);
   <link rel="alternate" type="application/rss+xml" title={settings.site_name} href="/feed/" />
 </head>
 <body>
-  <a class="skip" href="#main">Към съдържанието</a>
+  <a class="skip" href="#main">{T.skip}</a>
   <div class="crisis">
     <div class="wrap crisis-in">
-      <p><span class="bilateral" aria-hidden="true"><i></i><i></i></span><span class="crisis-q">Преживели сте кризисно събитие? </span><a href="/krizisna/">Кризисна помощ</a> <span class="sep">·</span> <a href={tel(settings.phone)}>{settings.phone}</a></p>
-      <p class="crisis-112">При непосредствена опасност за живота: <a href="tel:112"><b>112</b></a></p>
+      <p><span class="bilateral" aria-hidden="true"><i></i><i></i></span><span class="crisis-q">{T.crisisQ}</span><a href={L('/krizisna/', lang)}>{T.crisis}</a> <span class="sep">·</span> <a href={tel(settings.phone)}>{settings.phone}</a></p>
+      <p class="crisis-112">{T.danger} <a href="tel:112"><b>112</b></a></p>
     </div>
   </div>
   <header class="header">
     <div class="wrap header-in">
-      <a href="/" class="brand">
+      <a href={L('/', lang)} class="brand">
         <img src={settings.logo} alt={settings.site_name} width="104" height="52" />
         <span class="brand-tag">{settings.tagline}</span>
       </a>
-      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Отвори менюто" aria-controls="main-nav" />
-      <label for="nav-toggle" class="burger" aria-hidden="true"><span></span><em>Меню</em></label>
-      <nav class="nav" id="main-nav" aria-label="Основно меню">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label={T.openMenu} data-open={T.openMenu} data-close={T.closeMenu} aria-controls="main-nav" />
+      <label for="nav-toggle" class="burger" aria-hidden="true"><span></span><em>{T.menu}</em></label>
+      <nav class="nav" id="main-nav" aria-label={T.mainMenu}>
         <ul>
           {settings.menu.map((m) => (
             <li class={m.children?.length ? 'has-sub' : ''}>
-              <a href={m.link} class={isActive(m.link) ? 'active' : ''}>{m.text}</a>
+              <a href={L(m.link, lang)} class={isActive(m.link) ? 'active' : ''}>{m.text}</a>
               {m.children?.length && (
-                <ul class="sub">{m.children.map((c) => <li><a href={c.link} class={isActive(c.link) ? 'active' : ''}>{c.text}</a></li>)}</ul>
+                <ul class="sub">{m.children.map((c) => <li><a href={L(c.link, lang)} class={isActive(c.link) ? 'active' : ''}>{c.text}</a></li>)}</ul>
               )}
             </li>
           ))}
         </ul>
-        {settings.donate_button && <a class="donate" href={settings.donate_button.link}>{settings.donate_button.text} <span aria-hidden="true">♥</span></a>}
+        <a class="lang-switch" href={encodeURI(other)} hreflang={lang === 'en' ? 'bg' : 'en'} lang={lang === 'en' ? 'bg' : 'en'} aria-label={T.switchLabel}><span class="ls-short">{lang === 'en' ? 'БГ' : 'EN'}</span><span class="ls-long">{T.switchTo}</span></a>
+        {settings.donate_button && <a class="donate" href={L(settings.donate_button.link, lang)}>{settings.donate_button.text} <span aria-hidden="true">♥</span></a>}
         <div class="nav-extra">
-          <p class="nav-extra-t">Нужна е помощ?</p>
-          <a class="nav-call" href={tel(settings.phone)}><span>Обадете се</span><b>{settings.phone}</b></a>
-          <p class="nav-extra-s">При непосредствена опасност за живота: <a href="tel:112"><b>112</b></a></p>
+          <p class="nav-extra-t">{T.needHelp}</p>
+          <a class="nav-call" href={tel(settings.phone)}><span>{T.call}</span><b>{settings.phone}</b></a>
+          <p class="nav-extra-s">{T.danger} <a href="tel:112"><b>112</b></a></p>
         </div>
       </nav>
     </div>
@@ -81,14 +92,14 @@ const flatMenu = settings.menu.flatMap((m) => [m, ...(m.children || [])]);
     <div class="wrap footer-grid">
       <div class="footer-about">
         <img src={settings.logo} alt={settings.site_name} width="104" height="52" class="footer-logo" />
-        <p>{settings.tagline}. Неправителствена организация в обществена полза, част от международната мрежа ASSYST Humanitarian &amp; Research Projects.</p>
+        <p>{settings.tagline}. {T.about}</p>
       </div>
       <div>
-        <h4>Навигация</h4>
-        <ul>{flatMenu.map((m) => <li><a href={m.link}>{m.text}</a></li>)}</ul>
+        <h4>{T.nav}</h4>
+        <ul>{flatMenu.map((m) => <li><a href={L(m.link, lang)}>{m.text}</a></li>)}</ul>
       </div>
       <div>
-        <h4>Контакти</h4>
+        <h4>{T.contacts}</h4>
         <ul>
           <li><a href={tel(settings.phone)}>{settings.phone}</a></li>
           <li><a href={`mailto:${settings.email}`}>{settings.email}</a></li>
@@ -96,31 +107,31 @@ const flatMenu = settings.menu.flatMap((m) => [m, ...(m.children || [])]);
         </ul>
       </div>
       <div class="footer-help">
-        <h4>Нужна е помощ сега?</h4>
-        <p>При непосредствена опасност за живота звънете на <a href="tel:112"><b>112</b></a>. За ранна психологическа подкрепа след кризисно събитие:</p>
-        <a class="btn small" href="/krizisna/">Кризисна помощ →</a>
+        <h4>{T.helpNow}</h4>
+        <p>{T.helpNowText} <a href="tel:112"><b>112</b></a>{T.helpNowText2}</p>
+        <a class="btn small" href={L('/krizisna/', lang)}>{T.crisis} →</a>
       </div>
     </div>
     <div class="wrap footer-bottom">
-      <p>{settings.footer_text.replace('{year}', String(year))}{settings.legal_name && <> · {settings.legal_name}</>}{settings.eik && <> · ЕИК {settings.eik}</>}</p>
-      <nav class="legal" aria-label="Правна информация">
-        <a href="/privacy-policy/">Поверителност</a>
-        <a href="/cookie-policy/">Бисквитки</a>
-        <a href="/obshti-usloviya/">Общи условия</a>
-        <a href="/dokumenti/">Документи</a>
+      <p>{settings.footer_text.replace('{year}', String(year))}{settings.legal_name && <> · {settings.legal_name}</>}{settings.eik && <> · {T.eik} {settings.eik}</>}</p>
+      <nav class="legal" aria-label={T.legal}>
+        <a href={L('/privacy-policy/', lang)}>{T.privacy}</a>
+        <a href={L('/cookie-policy/', lang)}>{T.cookies}</a>
+        <a href={L('/obshti-usloviya/', lang)}>{T.terms}</a>
+        <a href={L('/dokumenti/', lang)}>{T.documents}</a>
       </nav>
     </div>
   </footer>
   <div class="cookie-note" id="cookie-note" hidden>
-    <p><b>Без проследяване.</b> Сайтът не използва бисквитки за анализ или реклама. <a href="/cookie-policy/">Политика за бисквитки</a></p>
-    <button type="button" class="btn small" id="cookie-ok">Разбрах</button>
+    <p><b>{T.noTrack}</b> {T.noTrackText} <a href={L('/cookie-policy/', lang)}>{T.cookiePolicy}</a></p>
+    <button type="button" class="btn small" id="cookie-ok">{T.ok}</button>
   </div>
   <script is:inline>
     (function () {
       var t = document.getElementById('nav-toggle'), nav = document.getElementById('main-nav');
       if (!t || !nav) return;
       function fit() { var h = t.closest('.header'); if (h) nav.style.setProperty('--nav-top', Math.max(0, h.getBoundingClientRect().bottom) + 'px'); }
-      t.addEventListener('change', function () { fit(); t.setAttribute('aria-label', t.checked ? 'Затвори менюто' : 'Отвори менюто'); });
+      t.addEventListener('change', function () { fit(); t.setAttribute('aria-label', t.getAttribute(t.checked ? 'data-close' : 'data-open')); });
       window.addEventListener('resize', function () { if (t.checked) fit(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && t.checked) { t.checked = false; t.dispatchEvent(new Event('change')); } });
       nav.addEventListener('click', function (e) { if (e.target.closest('a') && t.checked) { t.checked = false; } });

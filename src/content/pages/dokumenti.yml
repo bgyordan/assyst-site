@@ -6,8 +6,19 @@ hero:
   watermark: DOC
   title: Официални *документи*
   text: ASSYST BULGARIA е регистрирана организация в обществена полза. Публикуваме нашите основни документи в духа на прозрачност и отчетност пред обществото.
+  en:
+    label: Transparency and accountability
+    title: Official *documents*
+    text: ASSYST BULGARIA is a registered public-benefit organisation. We publish our key documents in the spirit of transparency and accountability to the public. The documents are in Bulgarian.
 sections:
   - type: documents
     label: Документи
+    en:
+      label: Documents
   - type: text
     body: За въпроси относно документите или за допълнителна информация, моля свържете се с нас на [assystbulgaria@gmail.com](mailto:assystbulgaria@gmail.com) или на телефон [+359 896 878 305](tel:+359896878305).
+    en:
+      body: For questions about the documents or for more information, please contact us at [assystbulgaria@gmail.com](mailto:assystbulgaria@gmail.com) or by phone at [+359 896 878 305](tel:+359896878305).
+en:
+  title: Documents
+  description: Official documents of ASSYST BULGARIA – statute, code of ethics, data protection rules and annual reports.

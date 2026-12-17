@@ -5,14 +5,14 @@ import { previews } from './previews';
 import { icon } from './icons';
 
 export type Field =
-  | { key: string; label: string; type: 'text' | 'textarea' | 'date' | 'number' | 'email' | 'url'; hint?: string; placeholder?: string; big?: boolean }
+  | { key: string; label: string; type: 'text' | 'textarea' | 'date' | 'number' | 'email' | 'url'; hint?: string; placeholder?: string; big?: boolean; noTr?: boolean }
   | { key: string; label: string; type: 'rich'; hint?: string; small?: boolean }
   | { key: string; label: string; type: 'image' | 'file'; hint?: string; accept?: string }
   | { key: string; label: string; type: 'photos'; galleryKey: string; hint?: string }
   | { key: string; label: string; type: 'bool'; hint?: string }
   | { key: string; label: string; type: 'select'; options: { value: any; label: string }[]; hint?: string }
   | { key: string; label: string; type: 'chips'; options: string[]; hint?: string }
-  | { key: string; label: string; type: 'strings'; hint?: string; addLabel?: string }
+  | { key: string; label: string; type: 'strings'; hint?: string; addLabel?: string; noTr?: boolean }
   | { key: string; label: string; type: 'list'; fields: Field[]; itemLabel: string; hint?: string; summary?: (o: any) => string }
   | { key: string; label: string; type: 'group'; fields: Field[]; hint?: string };
 
@@ -20,7 +20,20 @@ export type Ctx = {
   collectors: (() => void)[];
   upload: (file: File, kind: 'image' | 'file') => Promise<string | undefined>;
   dirty: () => void;
+  /** Show the English text next to the Bulgarian one. */
+  bi?: boolean;
 };
+
+// ---------- Bulgarian + English ----------
+// The English text of an object's fields lives in obj.en (see loc() in src/lib/util.ts).
+const translatable = (f: Field, ctx: Ctx) =>
+  !!ctx.bi && !(f as any).noTr && f.key !== 'link' && (f.type === 'text' || f.type === 'textarea' || f.type === 'rich' || f.type === 'strings');
+const enOf = (obj: any) => (obj.en && typeof obj.en === 'object' && !Array.isArray(obj.en) ? obj.en : (obj.en = {}));
+const langCol = (tag: 'БГ' | 'EN', el: Node) =>
+  h('div', { class: 'bi-col' + (tag === 'EN' ? ' bi-en' : '') }, h('span', { class: 'bi-tag', title: tag === 'EN' ? 'Английски' : 'Български' }, tag), el);
+/** Bulgarian and English versions of one field, side by side (or one above the other for long texts). */
+export const biPair = (bg: Node, en: Node, stack = false) => h('div', { class: 'bi' + (stack ? ' stack' : '') }, langCol('БГ', bg), langCol('EN', en));
+const EN_PH = 'English…';
 
 const fieldWrap = (f: Field, ...c: (Node | false | undefined)[]) =>
   h('div', { class: 'field' }, f.label ? h('label', { class: 'flabel' }, f.label) : null, f.hint ? h('div', { class: 'hint' }, f.hint) : null, ...c);
@@ -33,6 +46,14 @@ export function renderField(obj: any, f: Field, ctx: Ctx): HTMLElement {
   const set = (v: any) => { obj[f.key] = v; ctx.dirty(); };
   switch (f.type) {
     case 'text': case 'date': case 'number': case 'email': case 'url': {
+      if (translatable(f, ctx)) {
+        const en = enOf(obj);
+        const mk = (o: any, ph: string) => {
+          const el = h('input', { type: 'text', class: (f as any).big ? 'big' : '', value: o[f.key] ?? '', placeholder: ph, oninput: () => { o[f.key] = el.value; ctx.dirty(); } });
+          return el;
+        };
+        return fieldWrap(f, biPair(mk(obj, (f as any).placeholder || ''), mk(en, EN_PH), !!(f as any).big));
+      }
       const inp = h('input', {
         type: f.type === 'text' ? 'text' : f.type, class: f.big ? 'big' : '', value: obj[f.key] ?? '', placeholder: f.placeholder || '',
         oninput: () => set(f.type === 'number' ? (inp.value === '' ? undefined : Number(inp.value)) : inp.value),
@@ -40,6 +61,11 @@ export function renderField(obj: any, f: Field, ctx: Ctx): HTMLElement {
       return fieldWrap(f, inp);
     }
     case 'textarea': {
+      if (translatable(f, ctx)) {
+        const en = enOf(obj);
+        const mk = (o: any, ph: string) => { const el = h('textarea', { rows: 3, placeholder: ph, oninput: () => { o[f.key] = el.value; ctx.dirty(); } }, o[f.key] ?? ''); return el; };
+        return fieldWrap(f, biPair(mk(obj, ''), mk(en, EN_PH)));
+      }
       const ta = h('textarea', { rows: 3, oninput: () => set(ta.value) }, obj[f.key] ?? '');
       return fieldWrap(f, ta);
     }
@@ -47,6 +73,13 @@ export function renderField(obj: any, f: Field, ctx: Ctx): HTMLElement {
       const ed = richEditor({ value: obj[f.key] ?? '', small: f.small, onImage: (file) => ctx.upload(file, 'image') });
       ed.el.addEventListener('input', () => ctx.dirty());
       ctx.collectors.push(() => { obj[f.key] = ed.value; });
+      if (translatable(f, ctx)) {
+        const en = enOf(obj);
+        const edEn = richEditor({ value: en[f.key] ?? '', small: f.small, placeholder: EN_PH, onImage: (file) => ctx.upload(file, 'image') });
+        edEn.el.addEventListener('input', () => ctx.dirty());
+        ctx.collectors.push(() => { en[f.key] = edEn.value; });
+        return fieldWrap(f, biPair(ed.el, edEn.el, true));
+      }
       return fieldWrap(f, ed.el);
     }
     case 'bool': {
@@ -151,13 +184,23 @@ export function renderField(obj: any, f: Field, ctx: Ctx): HTMLElement {
     }
     case 'strings': {
       const arr: string[] = (obj[f.key] = Array.isArray(obj[f.key]) ? obj[f.key] : []);
-      const list = h('div', { class: 'strings' });
+      const bi = translatable(f, ctx);
+      // English lines stay aligned with the Bulgarian ones (same position in the list).
+      const enArr = (): string[] => { const en = enOf(obj); if (!Array.isArray(en[f.key])) en[f.key] = []; return en[f.key]; };
+      const enLines = obj.en && Array.isArray(obj.en[f.key]) ? obj.en[f.key] : null;
+      const list = h('div', { class: 'strings' + (bi ? ' bi-strings' : '') });
       const draw = () => {
         list.innerHTML = '';
         arr.forEach((v, i) => {
           const inp = h('input', { type: 'text', value: v, oninput: () => { arr[i] = inp.value; ctx.dirty(); } });
-          list.append(h('div', { class: 'row' }, inp,
-            h('button', { type: 'button', class: 'icon-btn', title: 'Премахни', onclick: () => { arr.splice(i, 1); ctx.dirty(); draw(); } }, '✕')));
+          const enInp = bi && h('input', { type: 'text', value: enArr()[i] ?? '', placeholder: EN_PH, oninput: () => { const e = enArr(); while (e.length < arr.length) e.push(''); e[i] = enInp.value; ctx.dirty(); } });
+          list.append(h('div', { class: 'row' }, enInp ? biPair(inp, enInp) : inp,
+            h('button', { type: 'button', class: 'icon-btn', title: 'Премахни', onclick: () => {
+              arr.splice(i, 1);
+              const e = obj.en && Array.isArray(obj.en[f.key]) ? obj.en[f.key] : enLines;
+              if (e) e.splice(i, 1);
+              ctx.dirty(); draw();
+            } }, '✕')));
         });
         list.append(h('button', { type: 'button', class: 'btn ghost small', onclick: () => { arr.push(''); ctx.dirty(); draw(); (list.querySelector('.row:last-of-type input') as HTMLInputElement)?.focus(); } }, '+ ' + (f.addLabel || 'Добави ред')));
       };

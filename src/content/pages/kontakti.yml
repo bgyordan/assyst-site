@@ -5,5 +5,12 @@ hero:
   label: Контакти
   title: Свържете се *с нас*
   text: Нашият екип е на Ваше разположение за въпроси относно терапевтични сесии, обучения или кризисни интервенции.
+  en:
+    label: Contact
+    title: Get in touch *with us*
+    text: Our team is here to answer your questions about therapy sessions, training or crisis interventions.
 sections:
   - type: contact
+en:
+  title: Contact
+  description: Contact ASSYST BULGARIA about therapy sessions, training or crisis interventions.

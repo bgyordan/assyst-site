@@ -7,32 +7,71 @@ hero:
   title: Acute Stress Syndrome *Stabilization*
   subtitle: Акутна Стресова Синдромна Стабилизация
   text: Кратка, структурирана, травма-информирана интервенция, разработена за хора преживели травматични събития, бедствия или продължителен стрес. Базирана на модела Adaptive Information Processing — в основата на EMDR терапията.
+  en:
+    label: Early psychological intervention protocol
+    subtitle: Stabilisation of the acute stress syndrome
+    text: A brief, structured, trauma-informed intervention designed for people who have lived through traumatic events, disasters or prolonged stress. Based on the Adaptive Information Processing model, the foundation of EMDR therapy.
 sections:
   - type: stats
     stats:
-      - { value: 90+, label: Научни публикации }
-      - { value: 1000+, label: Третирани участници }
-      - { value: 20+, label: Държави по света }
+      - value: 90+
+        label: Научни публикации
+        en:
+          label: Scientific publications
+      - value: 1000+
+        label: Третирани участници
+        en:
+          label: Participants treated
+      - value: 20+
+        label: Държави по света
+        en:
+          label: Countries worldwide
   - type: cards
     label: Какво означава ASSYST
     style: letters
     columns: 6
     items:
-      - { title: A, text: Acute }
-      - { title: S, text: Stress }
-      - { title: S, text: Syndrome }
-      - { title: Y, text: You }
-      - { title: S, text: Stabilization }
-      - { title: T, text: Technique }
+      - title: A
+        text: Acute
+      - title: S
+        text: Stress
+      - title: S
+        text: Syndrome
+      - title: 'Y'
+        text: You
+      - title: S
+        text: Stabilization
+      - title: T
+        text: Technique
+    en:
+      label: What ASSYST stands for
   - type: cards
     label: Времева рамка за прилагане
     style: timeline
     columns: 3
-    note: "Психологическа първа помощ → **ASSYST запълва тази празнина** → Високоинтензивна психотерапия"
+    note: Психологическа първа помощ → **ASSYST запълва тази празнина** → Високоинтензивна психотерапия
     items:
-      - { meta: Critical Care, title: Първите часове, text: Непосредствено след травматичното събитие — максимална ранна интервенция. }
-      - { meta: Rapid Response, title: Първите дни, text: Бързо разгръщане в първите 72 часа след инцидента. }
-      - { meta: Early Intervention, title: До 3 месеца, text: Ранна индивидуална или психосоциална интервенция в периода след острата фаза. }
+      - meta: Critical Care
+        title: Първите часове
+        text: Непосредствено след травматичното събитие — максимална ранна интервенция.
+        en:
+          title: The first hours
+          text: Immediately after the traumatic event — the earliest possible intervention.
+      - meta: Rapid Response
+        title: Първите дни
+        text: Бързо разгръщане в първите 72 часа след инцидента.
+        en:
+          title: The first days
+          text: Rapid deployment within the first 72 hours after the incident.
+      - meta: Early Intervention
+        title: До 3 месеца
+        text: Ранна индивидуална или психосоциална интервенция в периода след острата фаза.
+        en:
+          title: Up to 3 months
+          text: Early individual or psychosocial intervention in the period after the acute phase.
+    en:
+      label: When it is used
+      note: Psychological First Aid → **ASSYST fills this gap** → High-intensity psychotherapy
   - type: text
     label: Научни доказателства
     heading: Доказана ефективност при хиляди хора
@@ -46,16 +85,66 @@ sections:
       Процедурите принадлежат към родословното дърво на EMDR протоколите — сред най-добре изследваните подходи в областта на травматерапията.
     aside_big: 90+
     aside_title: рецензирани научни публикации, доказващи **ефективността, ефикасността и безопасността** на протокола
+    en:
+      label: Scientific evidence
+      heading: Proven effective with thousands of people
+      body: |
+        Although the ASSYST procedures were designed for early intervention, research provides evidence of their effectiveness, efficacy and safety in reducing symptoms of:
+
+        - Post-traumatic stress disorder (PTSD)
+        - Anxiety
+        - Depression
+
+        The procedures belong to the family tree of EMDR protocols, among the best-researched approaches in trauma therapy.
+      aside_title: peer-reviewed scientific publications showing the **effectiveness, efficacy and safety** of the protocol
   - type: text
     label: Теоретична основа
     heading: Adaptive Information Processing (AIP)
     body: ASSYST е базиран на модела Adaptive Information Processing, разработен от д-р Франсин Шапиро — теоретичната рамка, която стои в основата на EMDR терапията. Моделът обяснява как травматичните спомени се „заключват” в нервната система и пречат на нормалното функциониране, и как структурираната интервенция може да стимулира естествения процес на адаптивна обработка.
+    en:
+      label: Theoretical basis
+      body: ASSYST is based on the Adaptive Information Processing model developed by Dr Francine Shapiro, the theoretical framework behind EMDR therapy. The model explains how traumatic memories get "locked" in the nervous system and disrupt normal functioning, and how a structured intervention can stimulate the natural process of adaptive processing.
   - type: list
     label: Приложен при
     style: chips
-    items: [🌍 Земетресения, 🔥 Горски пожари, 🔫 Масови стрелби, 🌀 Урагани и торнада, 🌊 Наводнения, 💥 Газови експлозии, 🦠 Пандемия COVID-19, 🏕️ Бежанци и търсещи убежище, 🚗 Оцелели от катастрофи, 👩 Жени с ПТСР, 👦 Деца с неблагоприятни преживявания, ⛰️ Свлачища]
+    items:
+      - 🌍 Земетресения
+      - 🔥 Горски пожари
+      - 🔫 Масови стрелби
+      - 🌀 Урагани и торнада
+      - 🌊 Наводнения
+      - 💥 Газови експлозии
+      - 🦠 Пандемия COVID-19
+      - 🏕️ Бежанци и търсещи убежище
+      - 🚗 Оцелели от катастрофи
+      - 👩 Жени с ПТСР
+      - 👦 Деца с неблагоприятни преживявания
+      - ⛰️ Свлачища
+    en:
+      label: Used with
+      items:
+        - 🌍 Earthquakes
+        - 🔥 Wildfires
+        - 🔫 Mass shootings
+        - 🌀 Hurricanes and tornadoes
+        - 🌊 Floods
+        - 💥 Gas explosions
+        - 🦠 COVID-19 pandemic
+        - 🏕️ Refugees and asylum seekers
+        - 🚗 Accident survivors
+        - 👩 Women with PTSD
+        - 👦 Children with adverse experiences
+        - ⛰️ Landslides
   - type: cta
     heading: Искате да научите повече за ASSYST?
     text: Свържете се с нас за информация относно обучения, супервизия и прилагане на протокола в България.
     buttons:
-      - { text: Свържете се с нас →, link: /kontakti/ }
+      - text: Свържете се с нас →
+        link: /kontakti/
+        en:
+          text: Contact us →
+    en:
+      heading: Would you like to know more about ASSYST?
+      text: Contact us for information about training, supervision and applying the protocol in Bulgaria.
+en:
+  description: ASSYST (Acute Stress Syndrome Stabilization) – an early psychological intervention protocol based on the AIP model and EMDR therapy.

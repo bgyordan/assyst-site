@@ -1,22 +1,24 @@
 ---
 // Снимки към новина или събитие. Кликване отваря снимката на цял екран.
-const { photos = [] } = Astro.props as { photos?: string[] };
+import { ui, type Lang } from '../lib/util';
+const { photos = [], lang = 'bg' } = Astro.props as { photos?: string[]; lang?: Lang };
+const T = ui(lang);
 const list = photos.filter(Boolean);
 ---
 {list.length > 0 && (
-  <section class="gallery wrap narrow" aria-label="Снимки">
+  <section class="gallery wrap narrow" aria-label={T.photos}>
     <div class={`gallery-grid n${Math.min(list.length, 4)}`}>
       {list.map((src, i) => (
-        <a href={src} class="gallery-item" data-i={i} aria-label={`Снимка ${i + 1} от ${list.length}`}>
+        <a href={src} class="gallery-item" data-i={i} aria-label={`${T.photo} ${i + 1} ${T.of} ${list.length}`}>
           <img src={src} alt="" loading="lazy" decoding="async" />
         </a>
       ))}
     </div>
-    <dialog class="lightbox" aria-label="Снимка">
+    <dialog class="lightbox" aria-label={T.photo}>
       <img alt="" />
-      <button type="button" class="lb-close" aria-label="Затвори">✕</button>
-      <button type="button" class="lb-prev" aria-label="Предишна">‹</button>
-      <button type="button" class="lb-next" aria-label="Следваща">›</button>
+      <button type="button" class="lb-close" aria-label={T.close}>✕</button>
+      <button type="button" class="lb-prev" aria-label={T.prev}>‹</button>
+      <button type="button" class="lb-next" aria-label={T.next}>›</button>
       <span class="lb-count"></span>
     </dialog>
   </section>

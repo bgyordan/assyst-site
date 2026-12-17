@@ -1,6 +1,6 @@
 import * as api from './api';
 import { h, toast, confirmBox, busy, fmtDate, isoDate, niceError, whenText } from './ui';
-import { renderFields, type Ctx, type Field } from './forms';
+import { renderFields, biPair, type Ctx, type Field } from './forms';
 import { richEditor } from './editor';
 import { COLLECTIONS, PAGES, SECTION_TYPES, HERO_FIELDS, SETTINGS_FIELDS, type Coll } from './schema';
 import { previews } from './previews';
@@ -9,6 +9,20 @@ import { icon } from './icons';
 const root = document.getElementById('app')!;
 let user: api.Me | null = null;
 let dirty = false;
+// Show English fields next to the Bulgarian ones (remembered on this computer).
+const EN_KEY = 'assyst_admin_en';
+let showEn = (() => { try { return localStorage.getItem(EN_KEY) !== '0'; } catch { return true; } })();
+const enToggle = () => h('label', { class: 'en-toggle', title: 'Показва полетата за английската версия на сайта до българските' },
+  h('input', { type: 'checkbox', checked: showEn, onchange: async (e: Event) => {
+    const cb = e.target as HTMLInputElement;
+    if (dirty && !(await confirmBox('Незапазени промени', 'Запазете промените, преди да превключите английския текст. Иначе те ще се загубят.', 'Превключи без запазване', true, 'Остани'))) { cb.checked = showEn; return; }
+    showEn = cb.checked;
+    try { localStorage.setItem(EN_KEY, showEn ? '1' : '0'); } catch {}
+    dirty = false;
+    route();
+  } }),
+  h('span', { class: 'en-switch', 'aria-hidden': 'true' }), h('span', null, 'Английски текст'));
+const enNote = () => showEn && h('p', { class: 'en-note' }, h('b', null, 'БГ'), ' е българският текст, ', h('b', null, 'EN'), ' е английският. Ако английско поле остане празно, на английската страница се показва българският текст.');
 const cache = new Map<string, Entry[]>();
 type Entry = { file: api.RepoFile; data: Record<string, any>; body: string; sha: string; id: string };
 
@@ -31,6 +45,7 @@ function shell(title: string, ...content: (Node | false | null | undefined)[]) {
       h('a', { href: '#/', class: 'brand' }, h('img', { src: '/logo.png', alt: '' }), h('span', null, 'Админ панел')),
       h('div', { class: 'top-right' },
         statusEl,
+        user && enToggle(),
         h('a', { class: 'top-link', href: '/', target: '_blank' }, h('span', null, 'Виж сайта'), icon('ext', 15)),
         user && h('details', { class: 'user-menu' },
           h('summary', { class: 'user' }, h('span', null, user.name || user.login), h('span', { class: 'caret' })),
@@ -105,7 +120,7 @@ async function shrinkImage(file: File): Promise<{ bytes: Uint8Array; ext: string
 }
 
 function newCtx(): Ctx {
-  return { collectors: [], upload, dirty: () => { dirty = true; } };
+  return { collectors: [], upload, dirty: () => { dirty = true; }, bi: showEn };
 }
 
 // ---------- data ----------
@@ -236,7 +251,7 @@ async function listView(c: Coll) {
 }
 
 const draftKey = (c: Coll) => `assyst_draft_${c.key}`;
-function readDraft(c: Coll): { data: Record<string, any>; body: string; at: number } | null {
+function readDraft(c: Coll): { data: Record<string, any>; body: string; bodyEn?: string; at: number } | null {
   try { const d = JSON.parse(localStorage.getItem(draftKey(c)) || 'null'); return d && (d.data?.[c.titleKey] || d.body) ? d : null; } catch { return null; }
 }
 const clearDraft = (c: Coll) => { try { localStorage.removeItem(draftKey(c)); } catch {} };
@@ -246,7 +261,7 @@ const step = (n: number, title: string, hint: string, ...content: (Node | false 
     h('div', { class: 'step-head' }, h('span', { class: 'step-n' }, String(n)), h('div', null, h('h2', null, title), hint && h('p', null, hint))),
     ...content);
 
-async function editView(c: Coll, fileName?: string, restored?: { data: Record<string, any>; body: string }) {
+async function editView(c: Coll, fileName?: string, restored?: { data: Record<string, any>; body: string; bodyEn?: string }) {
   const isNew = !fileName;
   let entry: Entry | undefined;
   if (!isNew) {
@@ -273,6 +288,9 @@ async function editView(c: Coll, fileName?: string, restored?: { data: Record<st
   const ctx = newCtx();
   const body = c.bodyLabel ? richEditor({ value: restored?.body ?? entry?.body ?? '', placeholder: 'Започнете да пишете… Може да поставите текст, копиран от Word.', onImage: (f) => upload(f, 'image') }) : null;
   body?.el.addEventListener('input', () => { dirty = true; });
+  const bodyEn = body && showEn ? richEditor({ value: restored?.bodyEn ?? data.en?.body ?? '', placeholder: 'English text… (if empty, the Bulgarian text is shown on the English page)', onImage: (f) => upload(f, 'image') }) : null;
+  bodyEn?.el.addEventListener('input', () => { dirty = true; });
+  const enData = () => (data.en && typeof data.en === 'object' ? data.en : (data.en = {}));
 
   const titleF = c.fields.filter((f) => f.key === c.titleKey);
   const mediaF = c.fields.filter((f) => f.type === 'image' || f.type === 'file' || f.type === 'photos');
@@ -292,6 +310,14 @@ async function editView(c: Coll, fileName?: string, restored?: { data: Record<st
     if (c.key === 'posts' && !data.excerpt && body) {
       const plain = body.value.replace(/[#*_>\[\]()!`-]/g, ' ').replace(/\s+/g, ' ').trim();
       data.excerpt = plain.length > 220 ? plain.slice(0, 220).replace(/\s+\S*$/, '') + '…' : plain;
+    }
+    if (bodyEn) {
+      const en = enData();
+      en.body = swapPreviews(bodyEn.value).trim();
+      if (c.key === 'posts' && en.body && !en.excerpt) {
+        const plain = bodyEn.value.replace(/[#*_>\[\]()!`-]/g, ' ').replace(/\s+/g, ' ').trim();
+        en.excerpt = plain.length > 220 ? plain.slice(0, 220).replace(/\s+\S*$/, '') + '…' : plain;
+      }
     }
     const md = body ? swapPreviews(body.value) : '';
     const text = c.ext === 'md' ? api.stringifyMd(cleanData(data), md) : api.stringifyYaml(cleanData(data));
@@ -320,12 +346,13 @@ async function editView(c: Coll, fileName?: string, restored?: { data: Record<st
   const media = mediaF[0];
   shell(isNew ? c.addLabel : `Редакция на ${c.one}`,
     back(`#/c/${c.key}`, c.name),
+    enNote(),
     restored ? h('div', { class: 'notice' }, 'Продължавате незавършената чернова. Тя се пази само на този компютър, докато не натиснете „Публикувай“.')
       : isNew ? h('p', { class: 'lead small' }, 'Попълнете стъпките отгоре надолу и натиснете „Публикувай“ най-долу. Докато пишете, всичко се пази на този компютър.') : null,
     h('div', { class: 'steps' },
       step(++n, c.key === 'team' ? 'Име' : 'Заглавие', c.key === 'posts' ? 'Кратко и ясно, както би стояло във вестник.' : '', renderFields(data, titleF.map((f) => ({ ...f, label: '' }) as Field), ctx)),
       media && step(++n, media.type === 'photos' ? 'Снимки' : media.type === 'image' ? 'Снимка' : 'Файл', media.type === 'photos' ? 'Качете една или повече снимки. Със звездичката изберете главната. Снимките се смаляват автоматично.' : media.type === 'image' ? 'Една хубава снимка. Ще я смалим автоматично.' : 'PDF или Word файл.', renderFields(data, mediaF.map((f) => ({ ...f, label: '', hint: '' }) as Field), ctx)),
-      body && step(++n, c.bodyLabel!, 'Пишете както в Word. За заглавие в текста маркирайте реда и натиснете „Заглавие“.', body.el),
+      body && step(++n, c.bodyLabel!, 'Пишете както в Word. За заглавие в текста маркирайте реда и натиснете „Заглавие“.', bodyEn ? biPair(body.el, bodyEn.el, true) : body.el),
       detailF.length > 0 && step(++n, 'Подробности', c.key === 'posts' ? 'Датата и категорията се попълват сами. Променете ги само ако е нужно.' : '', renderFields(data, detailF, ctx)),
       extraF.length > 0 && h('details', { class: 'card more' }, h('summary', null, 'Още настройки (по желание)'), renderFields(data, extraF, ctx), del)
         || (del && h('div', { class: 'card more' }, del)),
@@ -345,7 +372,7 @@ async function editView(c: Coll, fileName?: string, restored?: { data: Record<st
       clearTimeout(t);
       t = window.setTimeout(() => {
         if (!document.body.contains(save)) return;
-        try { localStorage.setItem(draftKey(c), JSON.stringify({ data, body: body ? swapPreviews(body.value) : '', at: Date.now() })); } catch {}
+        try { localStorage.setItem(draftKey(c), JSON.stringify({ data, body: body ? swapPreviews(body.value) : '', bodyEn: bodyEn ? swapPreviews(bodyEn.value) : undefined, at: Date.now() })); } catch {}
       }, 800);
     };
     root.addEventListener('input', keep);
@@ -392,6 +419,7 @@ function cleanData(d: Record<string, any>) {
   for (const [k, v] of Object.entries(d)) {
     if (v === '' || v === undefined || v === null || (Array.isArray(v) && !v.length && k !== 'categories')) continue;
     if (k === 'draft' && v === false) continue;
+    if (k === 'en') { const en = cleanDeep(v); if (en && Object.keys(en).length) out[k] = en; continue; }
     out[k] = v;
   }
   return out;
@@ -420,6 +448,9 @@ function cleanDeep(v: any): any {
     for (const [k, x] of Object.entries(v)) {
       const c = cleanDeep(x);
       if (c === '' || c === undefined || c === null || (Array.isArray(c) && !c.length)) continue;
+      if (k === 'en' && (typeof c !== 'object' || !Object.keys(c).length)) continue;
+      // English lines of a list: drop the list if every line is empty.
+      if (Array.isArray(c) && c.every((x) => x === '')) continue;
       o[k] = c;
     }
     return o;
@@ -495,7 +526,7 @@ async function pageEdit(file: string) {
   }));
   let currentSha = sha;
 
-  shell(`Страница: ${meta.name}`, back('#/pages', 'Страници'),
+  shell(`Страница: ${meta.name}`, back('#/pages', 'Страници'), enNote(),
     h('div', { class: 'editor-grid' },
       h('div', null,
         h('div', { class: 'card' }, h('h2', null, 'Горна част на страницата'), heroEl),
@@ -507,7 +538,10 @@ async function pageEdit(file: string) {
       h('aside', { class: 'side' }, h('div', { class: 'card sticky' }, save, h('a', { class: 'btn ghost', href: '#/pages' }, 'Откажи'), h('a', { class: 'btn ghost', href: meta.url, target: '_blank' }, 'Виж страницата'),
         h('div', { class: 'field' }, h('label', { class: 'flabel' }, 'Описание за Google'), (() => {
           const ta = h('textarea', { rows: 4, oninput: () => { data.description = ta.value; dirty = true; } }, data.description || '');
-          return ta;
+          if (!showEn) return ta;
+          const en = data.en && typeof data.en === 'object' ? data.en : (data.en = {});
+          const taEn = h('textarea', { rows: 4, placeholder: 'English…', oninput: () => { en.description = taEn.value; dirty = true; } }, en.description || '');
+          return biPair(ta, taEn, true);
         })()))),
     ),
   );
@@ -526,7 +560,7 @@ async function settingsView() {
     dirty = false; afterSave(); toast('Запазено! След 1–2 минути промяната ще е на сайта.');
     settingsView();
   }));
-  shell('Контакти и меню', back('#/', 'Начало'),
+  shell('Контакти и меню', back('#/', 'Начало'), enNote(),
     h('div', { class: 'editor-grid' },
       h('div', { class: 'card' }, renderFields(data, SETTINGS_FIELDS, ctx)),
       h('aside', { class: 'side' }, h('div', { class: 'card sticky' }, save, h('a', { class: 'btn ghost', href: '#/' }, 'Откажи'))),

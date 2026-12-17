@@ -1,0 +1,6 @@
+---
+import EventView from '../../../views/EventView.astro';
+import { eventPaths } from '../../../lib/routes';
+export const getStaticPaths = eventPaths;
+---
+<EventView e={Astro.props.e} lang="en" />

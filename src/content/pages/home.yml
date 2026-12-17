@@ -8,30 +8,85 @@ hero:
   title: Психологическа подкрепа *когато е най-нужна*
   text: ASSYST BULGARIA е НПО в обществена полза, насочена към ранна психологическа подкрепа при бедствия, кризи и масови инциденти. Част от международната мрежа ASSYST Humanitarian & Research Projects, основана от д-р Игнасио Хареро.
   buttons:
-    - { text: Научи повече, link: /about-us/ }
-    - { text: Подкрепи каузата ♥, link: /dari/, outline: true }
+    - text: Научи повече
+      link: /about-us/
+      en:
+        text: Learn more
+    - text: Подкрепи каузата ♥
+      link: /dari/
+      outline: true
+      en:
+        text: Support our cause ♥
   links:
-    - { title: Кризисна интервенция, text: Ранна психологическа стабилизация след травматични събития и бедствия., link: /krizisna/ }
-    - { title: Групова и индивидуална подкрепа, text: Структурирани форми на подкрепа за пострадали, семейства и доброволци., link: /krizisna/ }
-    - { title: Обучения по протокола ASSYST, text: Специализирани обучения за психолози и специалисти в България., link: /assyst/ }
+    - title: Кризисна интервенция
+      text: Ранна психологическа стабилизация след травматични събития и бедствия.
+      link: /krizisna/
+      en:
+        title: Crisis intervention
+        text: Early psychological stabilisation after traumatic events and disasters.
+    - title: Групова и индивидуална подкрепа
+      text: Структурирани форми на подкрепа за пострадали, семейства и доброволци.
+      link: /krizisna/
+      en:
+        title: Group and individual support
+        text: Structured forms of support for survivors, families and volunteers.
+    - title: Обучения по протокола ASSYST
+      text: Специализирани обучения за психолози и специалисти в България.
+      link: /assyst/
+      en:
+        title: ASSYST protocol training
+        text: Specialised training for psychologists and professionals in Bulgaria.
   stats:
-    - { value: "2026", label: Година на основаване }
-    - { value: 60+, label: Държави с протокола }
-    - { value: EMDR, label: Научна основа }
+    - value: '2026'
+      label: Година на основаване
+      en:
+        label: Year founded
+    - value: 60+
+      label: Държави с протокола
+      en:
+        label: Countries using the protocol
+    - value: EMDR
+      label: Научна основа
+      en:
+        label: Scientific basis
+  en:
+    label: ASSYST Bulgaria • Public-benefit NGO
+    title: Psychological support *when it is needed most*
+    text: ASSYST BULGARIA is a public-benefit NGO focused on early psychological support in disasters, crises and mass casualty incidents. It is part of the international ASSYST Humanitarian & Research Projects network founded by Dr Ignacio Jarero.
 sections:
   - type: posts
     label: Блог
     heading: Новини и *публикации*
     count: 3
+    en:
+      label: Blog
+      heading: News and *publications*
   - type: mission
     label: Нашата мисия
     heading: Помощта трябва да е достъпна за всеки
     text: Да осигуряваме достъпна, научно обоснована и ранна психологическа помощ за хора, засегнати от травматични събития, бедствия и кризи, и да развиваме обучени професионални екипи за ефективен психосоциален отговор.
     stats:
-      - { value: 90+, label: Научни публикации за ASSYST }
-      - { value: Хиляди, label: Третирани участници по света }
-      - { value: 60+, label: Държави прилагащи протокола }
-      - { value: "24", label: Езика, на които е преведен протоколът }
+      - value: 90+
+        label: Научни публикации за ASSYST
+        en:
+          label: Scientific publications on ASSYST
+      - value: Хиляди
+        label: Третирани участници по света
+        en:
+          value: Thousands
+          label: Participants treated worldwide
+      - value: 60+
+        label: Държави прилагащи протокола
+        en:
+          label: Countries applying the protocol
+      - value: '24'
+        label: Езика, на които е преведен протоколът
+        en:
+          label: Languages the protocol has been translated into
+    en:
+      label: Our mission
+      heading: Help should be available to everyone
+      text: To provide accessible, evidence-based and early psychological help to people affected by traumatic events, disasters and crises, and to build trained professional teams for an effective psychosocial response.
   - type: text
     label: Протоколът ASSYST
     heading: Какво е ASSYST?
@@ -49,8 +104,34 @@ sections:
       - Бежанци и търсещи убежище
       - Деца с неблагоприятни преживявания
       - Първи реагиращи екипи
+    en:
+      label: The ASSYST protocol
+      heading: What is ASSYST?
+      body: |
+        ASSYST (Acute Stress Syndrome Stabilization) is a brief, structured, trauma-informed intervention developed by Dr Ignacio Jarero. It is based on the Adaptive Information Processing (AIP) model, the theoretical foundation of EMDR therapy.
+
+        It is used with individuals and groups and fills the gap between Psychological First Aid and long-term psychotherapy. It has been applied in many countries after natural disasters, wars, mass casualty incidents and humanitarian crises.
+
+        [Learn more about the protocol →](/assyst/)
+      aside_title: Used after
+      aside_items:
+        - Earthquakes and natural disasters
+        - Mass casualty incidents and accidents
+        - Pandemics and humanitarian crises
+        - With refugees and asylum seekers
+        - With children with adverse experiences
+        - With first responder teams
   - type: cta
     heading: Помогнете ни да помагаме
     text: Вашата подкрепа позволява на ASSYST BULGARIA да предоставя безплатна психологическа помощ на хора в нужда в целия регион.
     buttons:
-      - { text: Дари сега ♥, link: /dari/ }
+      - text: Дари сега ♥
+        link: /dari/
+        en:
+          text: Donate now ♥
+    en:
+      heading: Help us to help
+      text: Your support allows ASSYST BULGARIA to provide free psychological help to people in need across the region.
+en:
+  title: Home
+  description: ASSYST BULGARIA is a public-benefit NGO providing early psychological support and EMDR-based therapy in disasters, crises and mass casualty incidents.

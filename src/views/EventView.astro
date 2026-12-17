@@ -1,0 +1,30 @@
+---
+import Gallery from '../components/Gallery.astro';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { fmtDate, md, loc, ui, L, type Lang } from '../lib/util';
+const { e, lang = 'bg' } = Astro.props as { e: any; lang?: Lang };
+const T = ui(lang);
+const d = loc(e.data, lang) as any;
+const Content = lang === 'bg' ? (await render(e)).Content : null;
+const bodyHtml = Content ? '' : md(e.data.en?.body || e.body, lang);
+const when = d.end && +d.end !== +d.start ? `${fmtDate(d.start, lang)} – ${fmtDate(d.end, lang)}` : fmtDate(d.start, lang);
+---
+<Base title={d.title} image={d.image} lang={lang}>
+  <article class="article">
+    <header class="article-head wrap narrow">
+      <div class="label"><a href={L('/events/', lang)}>{T.events}</a></div>
+      <h1>{d.title}</h1>
+      <div class="event-facts">
+        <span>📅 {when}{d.time && `, ${d.time}`}</span>
+        {d.location && <span>📍 {d.location}</span>}
+      </div>
+    </header>
+    {d.image && <figure class="article-img wrap narrow"><img src={d.image} alt="" /></figure>}
+    <div class="prose wrap narrow">
+      {Content ? <Content /> : <Fragment set:html={bodyHtml} />}
+      {d.link && <p><a class="btn" href={d.link} target="_blank" rel="noopener">{T.register}</a></p>}
+    </div>
+    <Gallery photos={d.gallery} lang={lang} />
+  </article>
+</Base>

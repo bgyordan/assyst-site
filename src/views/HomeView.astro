@@ -1,0 +1,13 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Sections from '../components/Sections.astro';
+import { loc, type Lang } from '../lib/util';
+const { lang = 'bg' } = Astro.props as { lang?: Lang };
+const page = loc((await getEntry('pages', 'home'))!.data, lang);
+---
+<Base title={page.title} description={page.description} image={page.hero.image} lang={lang} home>
+  <Hero hero={page.hero} lang={lang} />
+  <Sections sections={page.sections} lang={lang} />
+</Base>

@@ -1,0 +1,42 @@
+---
+import Gallery from '../components/Gallery.astro';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Sections from '../components/Sections.astro';
+import PostCard from '../components/PostCard.astro';
+import { md, fmtDate, catSlug, catName, loc, ui, L, type Lang } from '../lib/util';
+const { kind, entry, related, lang = 'bg' } = Astro.props as { kind: 'page' | 'post'; entry: any; related?: any[]; lang?: Lang };
+const T = ui(lang);
+const d = loc(entry.data, lang) as any;
+const enBody = lang === 'en' && kind === 'post' ? entry.data.en?.body : undefined;
+const Content = kind === 'post' && !enBody && lang === 'bg' ? (await render(entry)).Content : null;
+const bodyHtml = kind === 'post' && !Content ? md(enBody || entry.body, lang) : '';
+const rel = (related || []).map((p) => ({ ...p, data: loc(p.data, lang) }));
+---
+{kind === 'page' ? (
+  <Base title={d.title} description={d.description} image={d.hero.image} lang={lang}>
+    <Hero hero={d.hero} lang={lang} />
+    {d.body && <section class="sec"><div class="wrap prose narrow" set:html={md(d.body, lang)} /></section>}
+    <Sections sections={d.sections} lang={lang} />
+  </Base>
+) : (
+  <Base title={d.title} description={d.excerpt} image={d.image} lang={lang}>
+    <article class="article">
+      <header class="article-head wrap narrow">
+        <div class="label">
+          <a href={L('/blog/', lang)}>{T.blog}</a>
+          {d.categories.map((c: string) => <> · <a href={L(`/category/${catSlug(c)}/`, lang)}>{catName(c, lang)}</a></>)}
+        </div>
+        <h1>{d.title}</h1>
+        <time datetime={d.date.toISOString()}>{fmtDate(d.date, lang)}</time>
+      </header>
+      {d.image && <figure class="article-img wrap narrow"><img src={d.image} alt="" /></figure>}
+      {Content ? <div class="prose wrap narrow"><Content /></div> : <div class="prose wrap narrow" set:html={bodyHtml} />}
+      <Gallery photos={d.gallery} lang={lang} />
+    </article>
+    {rel.length > 0 && (
+      <section class="sec"><div class="wrap"><div class="label">{T.moreFromBlog}</div><div class="posts">{rel.map((p: any) => <PostCard post={p} lang={lang} />)}</div></div></section>
+    )}
+  </Base>
+)}

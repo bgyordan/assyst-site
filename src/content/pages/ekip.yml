@@ -9,7 +9,20 @@ hero:
     Екипът на **ASSYST BULGARIA** се състои от доказани професионалисти в сферата на психологията, кризисната интервенция и психотерапията.
 
     Обединени от общата мисия да помагат в най-трудните моменти, нашите специалисти работят всеотдайно за изграждането на устойчива мрежа за психосоциална подкрепа.
+  en:
+    label: Experienced professionals
+    watermark: TEAM
+    title: The people behind *the organisation*
+    text: |
+      The **ASSYST BULGARIA** team is made up of established professionals in psychology, crisis intervention and psychotherapy.
+
+      United by a shared mission to help at the most difficult moments, our specialists work with dedication to build a lasting network for psychosocial support.
 sections:
   - type: team
     label: Управителен съвет
     profiles: true
+    en:
+      label: Board
+en:
+  title: Team
+  description: The ASSYST BULGARIA team – professionals in psychology, crisis intervention and psychotherapy.

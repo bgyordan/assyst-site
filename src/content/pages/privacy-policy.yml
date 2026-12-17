@@ -5,6 +5,10 @@ hero:
   label: Правна информация
   title: Политика за *поверителност*
   text: В сила от 27 ноември 2026 г. Тук обясняваме кои лични данни събираме, защо, колко дълго ги пазим и какви права имате.
+  en:
+    label: Legal information
+    title: Privacy *policy*
+    text: In force from 27 November 2026. This page explains which personal data we collect, why, how long we keep it and what rights you have. This is a translation; in case of discrepancy the Bulgarian version prevails.
 body: |
   ## 1. Кой е администратор на данните
 
@@ -84,3 +88,85 @@ body: |
   ## 10. Промени
 
   Можем да актуализираме тази политика. Актуалната версия е винаги на тази страница, с дата на влизане в сила в началото.
+en:
+  title: Privacy policy
+  description: How ASSYST BULGARIA processes and protects the personal data of website visitors, people who write to us and participants in our activities.
+  body: |
+    ## 1. Who is the data controller
+
+    **Association "ASSIST – BULGARIA" (ASSYST BULGARIA)**, UIC 208672895, registered office and management address: Sofia, Manastirski Livadi – Iztok, 43A Todor Dzhebarov St., apt. 29, Bulgaria.
+
+    E-mail: [assystbulgaria@gmail.com](mailto:assystbulgaria@gmail.com) · Phone: [+359 896 878 305](tel:+359896878305)
+
+    We process personal data in accordance with Regulation (EU) 2016/679 (GDPR), the Bulgarian Personal Data Protection Act and our [Internal rules on personal data protection](/dokumenti/).
+
+    ## 2. What data we process and why
+
+    | When | What data | Purpose | Legal basis |
+    |---|---|---|---|
+    | You write to us through the contact form | name, e-mail, phone (optional), subject, message | to answer your enquiry | your consent (Art. 6(1)(a) GDPR) |
+    | You e-mail or call us | the data you choose to give us | to answer and arrange help | consent and legitimate interest (Art. 6(1)(a) and (f)) |
+    | You sign up for a training or event | name, contact details, profession, payment details | organising the training and issuing a certificate | contract (Art. 6(1)(b)) |
+    | You make a donation | name, amount, bank details from the transfer | accounting for the donation | legal obligation (Art. 6(1)(c)) |
+    | You browse the website | IP address, browser type, date and time | security and protection against abuse | legitimate interest (Art. 6(1)(f)) |
+
+    We do not use your data for advertising, we do not profile you and we do not take automated decisions.
+
+    ## 3. Sensitive health information
+
+    Our work involves traumatic experiences and mental health. Such data is a **special category** under Art. 9 GDPR.
+
+    - Please **do not send detailed information** about your health or about what you have been through using the contact form or e-mail. It is enough to tell us how to reach you.
+    - If you do give us such information, we will use it only to answer and refer you, in keeping with professional confidentiality and the association's [Ethical principles](/dokumenti/), on the basis of your explicit consent (Art. 9(2)(a) GDPR).
+    - Data from individual or group psychological work is not entered or stored through this website.
+
+    > **This website is not an emergency channel.** If a life is in immediate danger, call **112**.
+
+    ## 4. Who receives the data
+
+    We do not sell data or share it with third parties for commercial purposes. Data may reach:
+
+    - **Cloudflare, Inc.** – website hosting, delivery of contact form messages and protection of the form against automated spam (Cloudflare Turnstile, without advertising cookies) (processor);
+    - **Google Ireland Ltd.** – the association's e-mail, where the messages arrive (processor);
+    - an accountant, a bank and public authorities – only when required by law.
+
+    Some of these providers may process data outside the European Union. Such transfers are based on the European Commission's decision on the EU–US Data Privacy Framework or on standard contractual clauses.
+
+    ## 5. How long we keep data
+
+    - form enquiries and correspondence: up to **1 year** after the communication ends, unless further cooperation follows;
+    - data of training participants: up to **5 years** to certify completed training;
+    - accounting documents for donations and payments: **10 years** under the Accountancy Act;
+    - technical hosting records (logs): briefly, according to the provider's policy.
+
+    ## 6. Your rights
+
+    You have the right to:
+
+    - **access** the data we process about you;
+    - **rectify** inaccurate data;
+    - **erasure** ("the right to be forgotten");
+    - **restrict** processing;
+    - **data portability**;
+    - **object** to processing based on legitimate interest;
+    - **withdraw your consent** at any time, without affecting the lawfulness of processing before the withdrawal.
+
+    To exercise your rights, write to us at [assystbulgaria@gmail.com](mailto:assystbulgaria@gmail.com). We will reply within one month.
+
+    You also have the right to lodge a complaint with the Bulgarian **Commission for Personal Data Protection**: 2 Prof. Tsvetan Lazarov Blvd., Sofia 1592, [www.cpdp.bg](https://www.cpdp.bg).
+
+    ## 7. Children
+
+    The website is not intended for children under 14 to submit data on their own. When support is for a child, please contact us through a parent or guardian.
+
+    ## 8. Cookies
+
+    The public website does not use cookies for tracking, analytics or advertising. Details are in the [Cookie policy](/cookie-policy/).
+
+    ## 9. Security
+
+    The website works only over a secure connection (HTTPS). Access to the e-mail and to the website administration is limited to authorised members of the association.
+
+    ## 10. Changes
+
+    We may update this policy. The current version is always on this page, with its effective date at the top.

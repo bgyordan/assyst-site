@@ -5,6 +5,10 @@ hero:
   label: Правна информация
   title: Политика за *бисквитки*
   text: В сила от 27 ноември 2026 г. Накратко, сайтът не ви проследява.
+  en:
+    label: Legal information
+    title: Cookie *policy*
+    text: In force from 27 November 2026. In short, this website does not track you.
 body: |
   ## Какво са бисквитките
 
@@ -38,3 +42,39 @@ body: |
   ## Въпроси
 
   Пишете ни на [assystbulgaria@gmail.com](mailto:assystbulgaria@gmail.com). Повече за обработването на лични данни има в [Политиката за поверителност](/privacy-policy/).
+en:
+  title: Cookie policy
+  description: Which cookies and similar technologies the ASSYST BULGARIA website uses.
+  body: |
+    ## What cookies are
+
+    Cookies are small text files that websites store in your browser. Some are needed for a website to work. Others are used to analyse visits or for advertising.
+
+    ## What this website uses
+
+    **The public website does not use cookies for analytics, advertising or tracking.** We do not use Google Analytics, Facebook Pixel or similar tools. Fonts are loaded from our own server, not from external services.
+
+    | Name | Type | Purpose | Duration |
+    |---|---|---|---|
+    | `assyst_notice` | local storage (localStorage) | remembers that you have closed the cookie notice | until you clear it |
+    | `cms_oauth_state` | strictly necessary cookie | protection when signing in to the administration (administrators only) | 10 minutes |
+    | `assyst_session` | strictly necessary cookie | keeps a signed-in administrator's session | 30 days |
+    | Cloudflare Turnstile | strictly necessary technical check | only on pages with a contact form: checks that the message is sent by a person and not by a spam robot | for the duration of the visit |
+
+    Strictly necessary cookies do not require consent under Art. 4a of the Bulgarian Electronic Communications Act. They are created only when signing in to the administration, not during ordinary browsing.
+
+    ## External links
+
+    Links to Facebook and other websites open those websites, where their own cookie and privacy rules apply. We do not embed social media content that would track you on our website.
+
+    ## If this changes
+
+    If in the future we add statistics tools or embedded content that use cookies, we will ask for your **prior consent**, and you will be able to withdraw it at any time.
+
+    ## How to manage cookies
+
+    You can delete or block cookies in your browser settings. Blocking them will not prevent you from browsing the website.
+
+    ## Questions
+
+    Write to us at [assystbulgaria@gmail.com](mailto:assystbulgaria@gmail.com). More about how we process personal data is in the [Privacy policy](/privacy-policy/).

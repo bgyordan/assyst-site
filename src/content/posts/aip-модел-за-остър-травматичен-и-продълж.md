@@ -1,9 +1,80 @@
 ---
-title: "AIP модел за остър травматичен и продължаващ травматичен стрес"
-date: 2026-05-15
-categories: ["Обучения и събития"]
-image: "/uploads/2026/05/AIP_1.png"
-excerpt: "16 април 2022 г.Игнасио Хареро и Лусина Артигас Тази статия има за цел да представи клинична концептуализация на остър травматичен и продължаващ травматичен стрес, основана на теоретичния модел за адаптивна"
+title: AIP модел за остър травматичен и продължаващ травматичен стрес
+date: '2026-05-15'
+categories:
+  - Обучения и събития
+image: /uploads/2026/05/AIP_1.png
+excerpt: 16 април 2022 г.Игнасио Хареро и Лусина Артигас Тази статия има за цел да представи клинична концептуализация на остър травматичен и продължаващ травматичен стрес, основана на теоретичния модел за адаптивна
+en:
+  title: The AIP model for acute traumatic and ongoing traumatic stress
+  excerpt: 16 April 2022. Ignacio Jarero and Lucina Artigas. This article presents a clinical conceptualisation of acute traumatic and ongoing traumatic stress, based on the Adaptive Information Processing theoretical model
+  body: |-
+    **16 April 2022**  
+    **Ignacio Jarero and Lucina Artigas**
+
+    This article aims to present a clinical conceptualisation of acute traumatic and ongoing traumatic stress, based on Dr Francine Shapiro's Adaptive Information Processing (AIP) theoretical model. It offers a framework for a working hypothesis that may broaden the clinical and research horizons of AIP-based interventions for individual and group work.
+
+    **Keywords:** Eye Movement Desensitization and Reprocessing (EMDR); Adaptive Information Processing (AIP) model; AIP-based interventions; Acute traumatic stress; Ongoing traumatic stress.
+
+    **The Adaptive Information Processing (AIP) model**
+
+    EMDR therapy is guided by the AIP theoretical model (Shapiro, 2001; 2018), which holds that memory networks are the basis of both pathology and health. In other words, AIP is a memory-based model that explains the origin of psychopathology and how it changes.  
+    According to this model, psychopathology arises mainly from memories of adverse life experiences that were inadequately processed and stored in a specific form — that is, the information (images, sounds, emotions, bodily sensations) is kept as it was experienced. These memories link with one another, forming networks that can be activated by internal or external stimuli and so trigger dysfunctional reactions in the present.  
+    AIP is the cornerstone of EMDR therapy because it interprets clinical phenomena, predicts successful treatment outcomes and guides clinical practice.
+
+    **Recent traumatic events**
+
+    Dr Francine Shapiro (2001; 2018) noted that older traumatic memories can usually be treated by focusing on one part of the event — and processing that part leads to reprocessing of the whole memory.  
+    After the 1989 earthquake in the San Francisco Bay Area, she found that this effect is not seen with recent events, because the memory has not yet been consolidated into an integrated whole.
+
+    Shapiro suggested that consolidation takes roughly 2–3 months, although this has not been firmly established. From a neurobiological point of view, consolidation is the transition from short-term to long-term memory (Centonze et al., 2005).
+
+    For isolated traumas that occurred in the last 2–3 months and were followed by relative calm, Shapiro recommended the Recent Events Protocol (Shapiro, 2001; 2018).  
+    But in cases of **ongoing danger and no safe period** – for example in disasters – she recommended the **EMDR Protocol for Recent Critical Incidents and Ongoing Traumatic Stress (EMDR-PRECI)** (Jarero, Artigas & Luber, 2011) or the **Recent Traumatic Episode Protocol (R-TEP)** (E. Shapiro & Laub, 2008).
+
+    **An AIP-based conceptualisation of acute and ongoing traumatic stress**
+
+    Existing diagnostic frameworks such as PTSD and complex PTSD (Stevens et al., 2013) often do not reflect the reality of ongoing danger, because they assume that the trauma belongs to a past moment. This does not account for the daily experience of people living without safe spaces in which to recover.
+
+    Research shows that the effects of trauma are **cumulative** – the build-up of traumatic experiences increases the severity of symptoms (Brewin et al., 2000; McFarlane, 2010). Repeated exposure to stressful events increases the risk of PTSD, anxiety and depression.
+
+    Jarero and Artigas observed that in people who have lived through disasters without a safe period, their accounts form a **continuous stream of traumatic experiences**. They perceive prolonged adverse events as **one long, continuous traumatic experience**.
+
+    Their hypothesis is that in the absence of safety the consolidation of traumatic memory is blocked. This leads to a **Cumulative Trauma Exposure Memory Network (CTEMN)** — an interconnected system of pathogenic memories that stay in a constantly activated state and are not integrated into a single memory.
+
+    From a neurobiological point of view, prolonged exposure to cortisol affects the hippocampus (especially the CA3 area), which hinders memory consolidation. As a result, a person may experience **prolonged, continuous traumatic stress** and **anticipatory anxiety** ("flash-forwards").
+
+    **Examples of prolonged adverse experiences without a safe period**
+
+    * **The COVID-19 pandemic** (since December 2019) – a global collective trauma marked by constant fear, helplessness and uncertainty.
+    * **The Haiti earthquake (2010)** – years of insecurity, violence, disease, disasters and social crises with no chance to recover.
+    * **Cancer** – a diagnosis followed by gruelling treatments that keep a person in a state of continuous stress and traumatic hypervigilance.
+
+    **Clinical observations**
+
+    In a randomised controlled trial (Jarero, Givaudan, & Osorio, 2018) with cancer patients with PTSD symptoms, EMDR therapy was effective after only 6 sessions – without links to past experiences. This supports the hypothesis of an **AIP-based conceptualisation** of ongoing traumatic stress.
+
+    **Broadening the horizons of early EMDR interventions**
+
+    The proposed conceptualisation may help to **extend the use of AIP-informed interventions** to cases of prolonged traumatic stress without a safe period.  
+    In this way early EMDR interventions can cover not only the first 3 months after the trauma, but also prolonged situations of danger.
+
+    **EMDR therapy – new frontiers of the 21st century**
+
+    Contemporary authors (Rosenblum et al., 2017; Kaminer et al., 2016) stress the need to extend EMDR therapy to **"small disasters"** – ongoing stressful events such as conflicts, pandemics and social violence.
+
+    There are proven EMDR protocols for such cases, including:
+
+    * **EMDR-IGTP-OTS** – a group protocol for ongoing traumatic stress
+    * **EMDR-PRECI** – a protocol for critical incidents and ongoing stress
+    * **R-TEP and G-TEP** – individual and group protocols for recent and prolonged traumatic episodes.
+
+    These protocols are effective with people exposed to **repeated or ongoing trauma**, such as victims of violence, first responders, military personnel, refugees, the chronically ill and people living under constant threat.
+
+    Bulgarian translation: Vanya Miteva
+
+    The text is published without the references  
+    Source: [open the original article](https://www.researchgate.net/publication/322144707_AIP_model-based_Acute_Trauma_and_Ongoing_Traumatic_Stress_Theoretical_Conceptualization)
 ---
 
 **16 април 2022 г.**  
